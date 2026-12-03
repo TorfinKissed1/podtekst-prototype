@@ -252,6 +252,45 @@
   gap: var(--space-m);
 }
 
+/* ---------- results: результаты учеников ---------- */
+.results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+}
+
+.result-card__score {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 1;
+}
+
+.result-card__exam {
+  font-size: var(--fs-l);
+}
+
+.result-card__from {
+  margin-top: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-s);
+}
+
+.result-card__name {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
 /* ---------- calc: калькулятор баллов ---------- */
 .calc {
   display: flex;
@@ -480,6 +519,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .about,
   .calc,
   .lead {
@@ -532,6 +575,18 @@
 
   .review-shot {
     padding: var(--space-m) var(--space-s);
+  }
+
+  .results {
+    gap: var(--space-m);
+  }
+
+  .result-card {
+    padding: var(--space-l) var(--space-m);
+  }
+
+  .result-card__score {
+    font-size: 52px;
   }
 
   .section__more {

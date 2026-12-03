@@ -166,7 +166,7 @@ if (!REDUCED_MOTION.matches && 'IntersectionObserver' in window) {
   // Сетки карточек проявляются целиком, а не по карточке: на телефоне это ленты, и карточка за краем
   // ленты оставалась бы сдвинутой вниз, давая ленте вертикальную прокрутку, которая съедает колесо мыши.
   document.querySelectorAll('main .section').forEach((section) => {
-    const items = section.querySelectorAll('.section__head, .section__lead, .formats, .plans, .exams, .parts, .steps, .reviews, .scales, .about__photo, .about__body, .calc__intro, .calc__panel, .lead__intro, .lead__form');
+    const items = section.querySelectorAll('.section__head, .section__lead, .formats, .plans, .exams, .parts, .steps, .results, .reviews, .scales, .about__photo, .about__body, .calc__intro, .calc__panel, .lead__intro, .lead__form');
     items.forEach((item, index) => {
       item.classList.add('reveal');
       item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * REVEAL_STEP}s`);

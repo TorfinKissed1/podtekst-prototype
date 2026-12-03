@@ -214,8 +214,8 @@
 .cabinet {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-xl);
-  padding-block: var(--space-xl) var(--space-2xl);
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl) var(--section-pad);
 }
 
 .cabinet__side {
@@ -229,7 +229,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: 56px;
   min-width: 0;
 }
 
@@ -243,7 +243,7 @@
 
 .cabinet__title {
   font-family: var(--font-serif);
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 500;
   line-height: 1.1;
 }
@@ -256,7 +256,7 @@
 .cabinet__section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-l);
 }
 
 .cabinet__section-title {
@@ -269,7 +269,7 @@
 .cabinet__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: var(--space-m);
+  gap: var(--space-l);
 }
 
 .cabinet__actions {
@@ -309,16 +309,24 @@
   }
 
   .cabinet {
-    gap: var(--space-l);
+    gap: var(--space-xl);
+    padding-block: var(--space-xl) var(--section-pad);
+  }
+
+  .cabinet__main {
+    gap: var(--space-xl);
   }
 
   .cabinet__title {
-    font-size: 34px;
+    font-size: 36px;
   }
+
 }
 
 @media (max-width: 768px) {
+  /* Меню уехало в нижнюю панель, пустая колонка с зазором сдвигала содержимое вправо. */
   .cabinet {
+    gap: 0;
     padding-block: var(--space-l) calc(var(--tabbar-h) + var(--space-xl));
   }
 
@@ -348,14 +356,14 @@
 .side-nav {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-s);
 }
 
 .side-nav__link {
   display: flex;
   align-items: center;
   gap: var(--space-m);
-  min-height: 48px;
+  min-height: 52px;
   padding: 0 var(--space-m);
   font-size: var(--fs-s);
   font-weight: 500;
@@ -442,9 +450,9 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-l);
   min-width: 0;
-  padding: var(--space-l);
+  padding: var(--space-xl);
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-l);
@@ -454,6 +462,12 @@
   color: var(--color-text-on-dark);
   background: var(--color-brand);
   border-color: var(--color-brand);
+}
+
+@media (max-width: 1024px) {
+  .panel {
+    padding: var(--space-l);
+  }
 }
 
 .panel__top {

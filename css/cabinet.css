@@ -138,6 +138,10 @@
   border-color: var(--color-brand);
 }
 
+.code-cells__cell:disabled {
+  opacity: 0.5;
+}
+
 .field--error .code-cells__cell {
   border-color: var(--color-danger);
 }

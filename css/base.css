@@ -307,6 +307,12 @@ select:focus-visible {
   width: 100%;
 }
 
+/* pointer-events заодно гасит ховер, иначе недоступная кнопка темнеет под мышью. */
+.button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 @media (hover: hover) {
   .button:hover {
     background: var(--color-brand-hover);

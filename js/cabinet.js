@@ -30,6 +30,12 @@ if (loginForm) {
 /* ============ Вход: код из письма ============ */
 const CODE_LENGTH = 6;
 const RESEND_SECONDS = 59;
+// Те же пороги на сайте считает сервер: 3 попытки на код, код живёт 10 минут, не больше 6 писем в час.
+const CODE_ATTEMPTS = 3;
+const CODE_LIFETIME_MS = 10 * 60 * 1000;
+const CODE_SENDS_PER_HOUR = 6;
+// В прототипе входит любой код, кроме этого: на нём видно ошибку и исчерпанные попытки.
+const DEMO_WRONG_CODE = '000000';
 
 const codeForm = document.querySelector('[data-code-form]');
 if (codeForm) {
@@ -85,12 +91,53 @@ if (codeForm) {
     });
   });
 
+  const submitButton = codeForm.querySelector('[type="submit"]');
+  let attemptsLeft = CODE_ATTEMPTS;
+  let codeSentAt = Date.now();
+  let sendsThisHour = 1;
+
+  const setCodeLocked = (locked) => {
+    cells.forEach((cell) => {
+      cell.disabled = locked;
+    });
+    submitButton.disabled = locked;
+  };
+
+  const clearCells = () => {
+    cells.forEach((cell) => {
+      cell.value = '';
+    });
+  };
+
+  const attemptsWord = (count) => (count === 1 ? 'Осталась 1 попытка' : `Осталось ${count} попытки`);
+
   // Срабатывает раньше перехода из proto-nav.js: тот подключён последним.
   codeForm.addEventListener('submit', (event) => {
-    if (codeValue().length < CODE_LENGTH) {
+    const code = codeValue();
+    if (code.length < CODE_LENGTH) {
       event.preventDefault();
-      showFormError(cells[0], codeValue() ? 'Код состоит из 6 цифр' : 'Введите код из письма');
+      showFormError(cells[0], code ? 'Код состоит из 6 цифр' : 'Введите код из письма');
       cells.find((cell) => !cell.value).focus();
+      return;
+    }
+    if (Date.now() - codeSentAt > CODE_LIFETIME_MS) {
+      event.preventDefault();
+      setCodeLocked(true);
+      showFormError(cells[0], 'Код больше не действует. Запросите новый');
+      return;
+    }
+    if (code !== DEMO_WRONG_CODE) {
+      return;
+    }
+    event.preventDefault();
+    attemptsLeft -= 1;
+    clearCells();
+    if (attemptsLeft > 0) {
+      showFormError(cells[0], `Неверный код. ${attemptsWord(attemptsLeft)}`);
+      cells[0].focus();
+    } else {
+      setCodeLocked(true);
+      showFormError(cells[0], 'Код больше не действует. Запросите новый');
     }
   });
 
@@ -125,6 +172,17 @@ if (codeForm) {
       note.setAttribute('role', 'status');
       resendButton.parentElement.after(note);
     }
+    if (sendsThisHour >= CODE_SENDS_PER_HOUR) {
+      note.textContent = 'Слишком много запросов. Попробуйте через час';
+      resendButton.disabled = true;
+      return;
+    }
+    sendsThisHour += 1;
+    attemptsLeft = CODE_ATTEMPTS;
+    codeSentAt = Date.now();
+    clearCells();
+    setCodeLocked(false);
+    hideFormError(cells[0]);
     note.textContent = 'Новый код отправлен';
     startTimer();
   });

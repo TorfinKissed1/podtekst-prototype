@@ -1,0 +1,250 @@
+/* ============ form, field ============
+   Поле: подпись над рамкой, ошибка выезжает под полем (js/form-check.js ставит field--error и
+   добавляет field__error). Фокус показывает цвет рамки, без кольца. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+.form__row > .field {
+  flex: 1 1 220px;
+}
+
+.form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin-top: var(--space-s);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: var(--fs-s);
+  font-weight: 500;
+}
+
+.field__hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.field__input {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 0 var(--space-m);
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  transition: border-color var(--transition);
+  appearance: none;
+}
+
+.field__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.field__input--area {
+  min-height: 120px;
+  padding: 14px var(--space-m);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.field__input:focus {
+  border-color: var(--color-brand);
+}
+
+.field__input::-webkit-search-cancel-button,
+.field__input::-webkit-inner-spin-button,
+.field__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field__input[type="number"] {
+  appearance: textfield;
+}
+
+/* Свой список: стрелка нарисована фоном. */
+.field__input--select {
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%231f3a5a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.field--error .field__input {
+  border-color: var(--color-danger);
+}
+
+.field__error {
+  display: grid;
+  grid-template-rows: 1fr;
+  font-size: var(--fs-xs);
+  color: var(--color-danger);
+  transition: grid-template-rows 0.2s ease, opacity 0.2s ease;
+  animation: field-error-in 0.25s ease-out;
+}
+
+.field__error-text {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Поле исправили: form-check.js снял field--error и ждёт конца этого перехода, чтобы убрать строку. */
+.field:not(.field--error) > .field__error {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+@keyframes field-error-in {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/* Галочка согласия: своя рамка вместо системной. */
+.field--check {
+  gap: var(--space-xs);
+}
+
+.field__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.field__check-input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: var(--color-bg-card) no-repeat center / 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 5px;
+  transition: background-color var(--transition), border-color var(--transition);
+  appearance: none;
+  cursor: pointer;
+}
+
+.field__check-input:checked {
+  background-color: var(--color-brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8f4ef' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.field--error .field__check-input {
+  border-color: var(--color-danger);
+}
+
+.field__check a {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Переключатель из двух-трёх вариантов (ОГЭ / ЕГЭ, формат): радиокнопки под видом таблеток. */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.segmented__option {
+  position: relative;
+}
+
+.segmented__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-l);
+  font-size: var(--fs-s);
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.segmented__input:checked + .segmented__label {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+}
+
+.segmented__input:focus-visible + .segmented__label {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .segmented__input:not(:checked):hover + .segmented__label {
+    background: var(--color-sky-soft);
+  }
+}
+
+/* Экран «Заявка отправлена» поверх формы (js/lead-form.js). */
+.sent-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+  text-align: center;
+  background: var(--color-bg-card);
+  border-radius: inherit;
+  animation: sent-note-in 0.3s ease-out;
+}
+
+.sent-note__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-radius: var(--radius-pill);
+}
+
+.sent-note__text {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+}
+
+@keyframes sent-note-in {
+  from {
+    opacity: 0;
+  }
+}

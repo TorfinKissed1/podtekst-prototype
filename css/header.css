@@ -1,0 +1,179 @@
+/* ============ logo ============
+   Временный знак до вектора от заказчика: две строки антиквой, овал и звезда в SVG. */
+.logo {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 18px 0 10px;
+  color: var(--color-brand);
+}
+
+.logo__word {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.logo__tagline {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.logo__orbit {
+  position: absolute;
+  top: -4px;
+  left: -6px;
+  width: calc(100% + 6px);
+  height: 46px;
+  pointer-events: none;
+}
+
+.logo--light {
+  color: var(--color-text-on-dark);
+}
+
+/* ============ header ============ */
+.header {
+  position: relative;
+  z-index: var(--z-header);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  min-height: var(--header-h);
+}
+
+.header__nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--space-xl);
+}
+
+.header__link {
+  font-size: var(--fs-s);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.header__login {
+  margin-left: auto;
+}
+
+.header__menu {
+  display: none;
+}
+
+@media (hover: hover) {
+  .header__link:hover {
+    border-color: currentColor;
+  }
+}
+
+@media (max-width: 1240px) {
+  .header__nav {
+    gap: var(--space-l);
+  }
+}
+
+@media (max-width: 1024px) {
+  .header__nav,
+  .header__login {
+    display: none;
+  }
+
+  .header__menu {
+    display: inline-flex;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo__word {
+    font-size: 19px;
+  }
+
+  .logo__tagline {
+    font-size: 8px;
+  }
+}
+
+/* ============ footer ============ */
+.footer {
+  padding-block: var(--space-2xl) var(--space-xl);
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.footer__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xl);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.footer__heading {
+  margin-bottom: var(--space-xs);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--fs-s);
+  transition: color var(--transition);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-l);
+  font-size: var(--fs-xs);
+  color: var(--color-sky);
+  border-top: 1px solid rgba(248, 244, 239, 0.18);
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    color: var(--color-sky);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer__cols {
+    gap: var(--space-xl);
+  }
+
+  .footer__col {
+    flex: 1 1 140px;
+  }
+}

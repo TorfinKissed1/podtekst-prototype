@@ -1,0 +1,398 @@
+/* ============ Переменные ============
+   Брейкпоинты (числами, переменные в @media не работают): 1240, 1024, 768, 480, 380.
+   С 1024 px и уже шапка сворачивается в кнопку меню. */
+:root {
+  --color-bg: #f1ebe6;
+  --color-bg-card: #f8f4ef;
+  --color-sky: #b5c0d3;
+  --color-sky-soft: #d8dde9;
+  --color-brand: #1f3a5a;
+  --color-brand-hover: #2c4d75;
+  --color-text: #1f3a5a;
+  --color-text-muted: #5d6c80;
+  --color-text-on-dark: #f8f4ef;
+  --color-border: #d3ccc2;
+  --color-border-strong: #1f3a5a;
+  --color-line: rgba(31, 58, 90, 0.16);
+  --color-success: #2f6b4f;
+  --color-danger: #a8322a;
+  --color-overlay: rgba(19, 33, 52, 0.45);
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-main: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: 13px;
+  --fs-s: 15px;
+  --fs-body: 17px;
+  --fs-l: 20px;
+  --fs-h3: 24px;
+  --fs-h2: 44px;
+  --fs-h1: 56px;
+
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --section-pad: 96px;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-pill: 999px;
+
+  --container: 1240px;
+  --gutter: 40px;
+  --header-h: 96px;
+  --control-h: 52px;
+
+  --transition: 0.25s ease;
+  --z-header: 50;
+  --z-sheet: 100;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --fs-h2: 36px;
+    --fs-h1: 44px;
+    --section-pad: 72px;
+    --gutter: 24px;
+    --header-h: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-body: 16px;
+    --fs-l: 18px;
+    --fs-h3: 21px;
+    --fs-h2: 30px;
+    --fs-h1: 36px;
+    --section-pad: 56px;
+    --gutter: 16px;
+    --header-h: 64px;
+    --control-h: 50px;
+  }
+}
+
+/* ============ Сброс и основа ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-l);
+  scrollbar-width: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Поля ввода без кольца фокуса вообще: фокус показывает цвет рамки (form.css). */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Приманка для ботов: поле за экраном, человек его не видит и не заполняет. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--s {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============ Контейнер и секция ============ */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section--sky {
+  background: var(--color-sky);
+}
+
+.section--soft {
+  background: var(--color-sky-soft);
+}
+
+.section--dark {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-m) var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.section__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.section__lead {
+  max-width: 520px;
+  font-size: var(--fs-l);
+  color: var(--color-text-muted);
+}
+
+.section--dark .section__lead {
+  color: var(--color-sky);
+}
+
+/* ============ Кнопки ============ */
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  min-height: var(--control-h);
+  padding: 0 28px;
+  font-size: var(--fs-s);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-s);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.button--outline {
+  color: var(--color-brand);
+  background: transparent;
+}
+
+.button--light {
+  color: var(--color-brand);
+  background: var(--color-bg-card);
+  border-color: var(--color-bg-card);
+}
+
+.button--ghost-light {
+  color: var(--color-text-on-dark);
+  background: transparent;
+  border-color: var(--color-text-on-dark);
+}
+
+.button--danger {
+  color: var(--color-text-on-dark);
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.button--size_s {
+  min-height: 40px;
+  padding: 0 var(--space-m);
+}
+
+.button--wide {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+  }
+
+  .button--outline:hover {
+    color: var(--color-text-on-dark);
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+
+  .button--light:hover {
+    color: var(--color-text-on-dark);
+    background: transparent;
+    border-color: var(--color-text-on-dark);
+  }
+
+  .button--ghost-light:hover {
+    color: var(--color-brand);
+    background: var(--color-bg-card);
+    border-color: var(--color-bg-card);
+  }
+
+  .button--danger:hover {
+    background: #8d2922;
+    border-color: #8d2922;
+  }
+}
+
+@media (max-width: 480px) {
+  .button {
+    padding: 0 var(--space-m);
+  }
+}
+
+/* Круглая кнопка с иконкой: стрелки ленты, крестик окна, меню. */
+.icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--color-brand);
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), color var(--transition), opacity var(--transition);
+}
+
+.icon-button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+@media (hover: hover) {
+  .icon-button:not(:disabled):hover {
+    color: var(--color-text-on-dark);
+    background: var(--color-brand);
+  }
+}
+
+/* Текстовая ссылка со стрелкой. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-line);
+  transition: border-color var(--transition);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    border-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

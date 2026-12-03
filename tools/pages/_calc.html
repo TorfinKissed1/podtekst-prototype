@@ -1,0 +1,23 @@
+  <section class="section section--dark" id="calc">
+    <div class="container calc" data-calc>
+      <div class="calc__intro">
+        <h2 class="section__title">{{calc_title}}</h2>
+        <div class="segmented calc__exam" role="radiogroup" aria-label="Экзамен">
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-exam" value="ege"{{ege_checked}}><span class="segmented__label">ЕГЭ</span></label>
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-exam" value="oge"{{oge_checked}}><span class="segmented__label">ОГЭ</span></label>
+        </div>
+      </div>
+      <div class="calc__panel">
+        <label class="calc__label" for="calc-primary">Первичный балл <span class="calc__max" data-calc-max>из 50</span></label>
+        <div class="calc__input-row">
+          <input class="calc__range" id="calc-range" type="range" min="0" max="50" value="30" aria-label="Первичный балл" data-calc-range>
+          <input class="calc__number" id="calc-primary" type="number" min="0" max="50" value="30" inputmode="numeric" data-calc-number>
+        </div>
+        <div class="calc__result">
+          <p class="calc__result-label" data-calc-result-label>Тестовый балл</p>
+          <p class="calc__result-value"><span data-calc-value>58</span> <span class="calc__result-unit" data-calc-unit>из 100</span></p>
+        </div>
+        <ul class="calc__marks" data-calc-marks></ul>
+      </div>
+    </div>
+  </section>

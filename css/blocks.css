@@ -394,36 +394,45 @@
   border-color: var(--color-success);
 }
 
-/* ---------- reviews: скриншоты отзывов ---------- */
-.reviews__arrows {
-  display: flex;
+/* ---------- section__more: ссылка «Все ...» в заголовке секции ----------
+   На телефоне ссылка из заголовка скрыта, вместо неё кнопка во всю ширину под секцией. */
+.section__more {
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-s);
+  font-size: var(--fs-s);
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-line);
+  transition: border-color var(--transition);
 }
 
-.reviews__lead {
-  margin-top: calc(var(--space-xl) * -0.6);
-  margin-bottom: var(--space-xl);
+.section__more-button {
+  display: none;
+  margin-top: var(--space-l);
 }
 
+@media (hover: hover) {
+  .section__more:hover {
+    border-color: currentColor;
+  }
+}
+
+/* ---------- reviews: скриншоты отзывов ---------- */
 .reviews {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-l);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
 }
 
 /* Место под скриншот переписки: пузыри сообщений вместо текста, пока нет настоящих отзывов. */
 .review-shot {
   display: flex;
-  flex: 0 0 calc((100% - var(--space-l) * 3) / 4);
   flex-direction: column;
   gap: var(--space-s);
   aspect-ratio: 3 / 4;
   padding: var(--space-l) var(--space-m);
   background: var(--color-sky-soft);
   border-radius: var(--radius-l);
-  scroll-snap-align: start;
 }
 
 .review-shot__bubble {
@@ -461,16 +470,14 @@
   border-radius: var(--radius-l);
 }
 
-@media (max-width: 1240px) {
-  .review-shot {
-    flex-basis: calc((100% - var(--space-l) * 2) / 3);
-  }
-}
-
 @media (max-width: 1024px) {
   .formats,
   .plans {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .about,
@@ -496,6 +503,8 @@
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     overflow-x: auto;
+    /* Без этого лента ловит вертикальное колесо и страница перестаёт крутиться над ней. */
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     overscroll-behavior-x: contain;
@@ -516,8 +525,21 @@
     padding: var(--space-l);
   }
 
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+
   .review-shot {
-    flex-basis: 72%;
+    padding: var(--space-m) var(--space-s);
+  }
+
+  .section__more {
+    display: none;
+  }
+
+  .section__more-button {
+    display: flex;
   }
 
   .calc__result-value {

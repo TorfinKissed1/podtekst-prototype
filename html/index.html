@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Под текст: школа русского языка, подготовка к ОГЭ и ЕГЭ</title>
-  <meta name="description" content="Подготовка к ОГЭ и ЕГЭ по русскому языку: индивидуальные занятия, группы, онлайн-курс и подписка на тренажёр.">
+  <meta name="description" content="Подготовка к ОГЭ и ЕГЭ по русскому языку: индивидуальные занятия, группы, онлайн-курс и подписка на платформу.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,11 +78,11 @@
         <span class="logo__tagline">школа русского языка</span>
       </a>
       <nav class="header__nav" aria-label="Разделы">
-        <a class="header__link" href="#exams">ОГЭ</a>
-        <a class="header__link" href="#exams">ЕГЭ</a>
-        <a class="header__link" href="#formaty">Форматы и цены</a>
-        <a class="header__link" href="#calc">Калькулятор баллов</a>
-        <a class="header__link" href="#otzyvy">Отзывы</a>
+        <a class="header__link" href="oge.html">ОГЭ</a>
+        <a class="header__link" href="ege.html">ЕГЭ</a>
+        <a class="header__link" href="ceny.html">Форматы и цены</a>
+        <a class="header__link" href="kalkulyator.html">Калькулятор баллов</a>
+        <a class="header__link" href="otzyvy.html">Отзывы</a>
       </nav>
       <a class="button button--outline button--size_s header__login" href="login.html">Войти</a>
       <a class="icon-button header__menu" href="#menu" data-sheet-open="menu" aria-label="Меню">
@@ -90,7 +90,6 @@
       </a>
     </div>
   </header>
-
   <div class="container hero__stage">
     <div class="hero__scene" data-hero-scene>
       <h1 class="hero__word hero__layer" style="--depth: 0.4">
@@ -112,7 +111,7 @@
 
     <div class="hero__calc">
       <p class="hero__calc-title">Калькулятор баллов</p>
-      <a class="button button--outline hero__calc-button" href="#calc">Посчитать</a>
+      <a class="button button--outline hero__calc-button" href="kalkulyator.html">Посчитать</a>
     </div>
   </div>
 </section>
@@ -122,6 +121,7 @@
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">Форматы занятий</h2>
+        <a class="section__more" href="ceny.html">Все цены и подписки<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
       <ul class="formats">
         <li class="format-card">
@@ -152,48 +152,11 @@
           <a class="button button--light format-card__button" href="login.html">Купить курс</a>
         </li>
       </ul>
+      <a class="button button--outline button--wide section__more-button" href="ceny.html">Все цены и подписки</a>
     </div>
   </section>
 
-  <section class="section section--soft" id="podpiska">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Подписка на платформу</h2>
-        <p class="section__lead">Без индивидуальных занятий: занимаетесь сами, в своём темпе.</p>
-      </div>
-      <div class="plans">
-        <article class="plan-card">
-          <h3 class="plan-card__title">Полная</h3>
-          <p class="plan-card__price">1 490 ₽ <span class="plan-card__unit">в месяц</span></p>
-          <ul class="plan-card__list">
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Видеоуроки по темам</li>
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Тестовая часть с разбором ошибок</li>
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Проверка сочинений</li>
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Разовые консультации</li>
-          </ul>
-          <a class="button plan-card__button" href="login.html">Оформить</a>
-        </article>
-        <article class="plan-card">
-          <h3 class="plan-card__title">Тестовая часть</h3>
-          <p class="plan-card__price">690 ₽ <span class="plan-card__unit">в месяц</span></p>
-          <ul class="plan-card__list">
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Тесты с автопроверкой</li>
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Разбор ошибок</li>
-            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Подходит для школ</li>
-          </ul>
-          <a class="button button--outline plan-card__button" href="login.html">Оформить</a>
-        </article>
-        <article class="plan-card plan-card--slim">
-          <h3 class="plan-card__title">Разовая консультация</h3>
-          <p class="plan-card__price">1 500 ₽ <span class="plan-card__unit">за 45 минут</span></p>
-          <p class="plan-card__text">Разбор сочинения, сложной темы или плана подготовки.</p>
-          <a class="button button--outline plan-card__button" href="#lead-modal" data-sheet-open="lead-modal" data-lead-format="Консультация">Записаться</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="exams">
+  <section class="section section--soft" id="exams">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">ОГЭ и ЕГЭ</h2>
@@ -210,7 +173,7 @@
             <li class="exam-card__item">Сочинение-рассуждение</li>
             <li class="exam-card__item">Итоговое собеседование</li>
           </ul>
-          <a class="button button--outline exam-card__button" href="#lead-modal" data-sheet-open="lead-modal" data-lead-exam="ОГЭ">Записаться на ОГЭ</a>
+          <a class="button button--outline exam-card__button" href="oge.html">Подробнее об ОГЭ</a>
         </article>
         <article class="exam-card exam-card--dark">
           <div class="exam-card__head">
@@ -223,7 +186,7 @@
             <li class="exam-card__item">Критерии оценки сочинения</li>
             <li class="exam-card__item">Итоговое сочинение</li>
           </ul>
-          <a class="button button--light exam-card__button" href="#lead-modal" data-sheet-open="lead-modal" data-lead-exam="ЕГЭ">Записаться на ЕГЭ</a>
+          <a class="button button--light exam-card__button" href="ege.html">Подробнее о ЕГЭ</a>
         </article>
       </div>
     </div>
@@ -247,75 +210,38 @@
     </div>
   </section>
 
-  <section class="section section--dark" id="calc">
-    <div class="container calc" data-calc>
-      <div class="calc__intro">
-        <h2 class="section__title">Калькулятор баллов</h2>
-        <div class="segmented calc__exam" role="radiogroup" aria-label="Экзамен">
-          <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-exam" value="ege" checked><span class="segmented__label">ЕГЭ</span></label>
-          <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-exam" value="oge"><span class="segmented__label">ОГЭ</span></label>
-        </div>
-      </div>
-      <div class="calc__panel">
-        <label class="calc__label" for="calc-primary">Первичный балл <span class="calc__max" data-calc-max>из 50</span></label>
-        <div class="calc__input-row">
-          <input class="calc__range" id="calc-range" type="range" min="0" max="50" value="34" aria-label="Первичный балл" data-calc-range>
-          <input class="calc__number" id="calc-primary" type="number" min="0" max="50" value="34" inputmode="numeric" data-calc-number>
-        </div>
-        <div class="calc__result">
-          <p class="calc__result-label" data-calc-result-label>Тестовый балл</p>
-          <p class="calc__result-value"><span data-calc-value>64</span> <span class="calc__result-unit" data-calc-unit>из 100</span></p>
-        </div>
-        <ul class="calc__marks" data-calc-marks>
-          <li class="calc__mark calc__mark--ok" data-calc-mark="24">Аттестат: от 24 баллов</li>
-          <li class="calc__mark calc__mark--ok" data-calc-mark="36">Поступление в вуз: от 36 баллов</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="otzyvy">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">Отзывы</h2>
-        <div class="reviews__arrows">
-          <button class="icon-button" type="button" data-reviews-prev aria-label="Назад" disabled>
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-          </button>
-          <button class="icon-button" type="button" data-reviews-next aria-label="Вперёд">
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-          </button>
-        </div>
+        <a class="section__more" href="otzyvy.html">Все отзывы<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
-      <p class="section__lead reviews__lead">Скриншоты сообщений учеников и родителей</p>
-      <ul class="reviews" data-reviews>
+      <ul class="reviews">
         <li class="review-shot">
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 78%"></span>
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 56%"></span>
-          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 44%"></span>
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 84%; --h: 64px"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 59%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 40%; --h: 79px"></span>
+          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 66%"></span>
+          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 60%"></span>
         </li>
         <li class="review-shot">
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 64%"></span>
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 88%; --h: 82px"></span>
-          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 38%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 37%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 74%; --h: 96px"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 70%"></span>
         </li>
         <li class="review-shot">
-          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 52%"></span>
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 80%; --h: 58px"></span>
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 60%"></span>
-          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 30%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 36%"></span>
+          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 43%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 69%"></span>
         </li>
         <li class="review-shot">
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 70%; --h: 96px"></span>
-          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 46%"></span>
-        </li>
-        <li class="review-shot">
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 58%"></span>
-          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 82%; --h: 70px"></span>
-          <span class="review-shot__bubble review-shot__bubble--out" style="--w: 50%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 46%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 38%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 65%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 63%"></span>
+          <span class="review-shot__bubble review-shot__bubble--in" style="--w: 49%; --h: 67px"></span>
         </li>
       </ul>
+      <a class="button button--outline button--wide section__more-button" href="otzyvy.html">Все отзывы</a>
     </div>
   </section>
 
@@ -380,15 +306,16 @@
       <div class="footer__cols">
         <div class="footer__col">
           <p class="footer__heading">Разделы</p>
-          <a class="footer__link" href="#exams">ОГЭ и ЕГЭ</a>
-          <a class="footer__link" href="#formaty">Форматы и цены</a>
-          <a class="footer__link" href="#calc">Калькулятор баллов</a>
-          <a class="footer__link" href="#otzyvy">Отзывы</a>
+          <a class="footer__link" href="oge.html">ОГЭ</a>
+          <a class="footer__link" href="ege.html">ЕГЭ</a>
+          <a class="footer__link" href="ceny.html">Форматы и цены</a>
+          <a class="footer__link" href="kalkulyator.html">Калькулятор баллов</a>
+          <a class="footer__link" href="otzyvy.html">Отзывы</a>
         </div>
         <div class="footer__col">
           <p class="footer__heading">Ученикам</p>
           <a class="footer__link" href="login.html">Войти в кабинет</a>
-          <a class="footer__link" href="#podpiska">Подписка</a>
+          <a class="footer__link" href="ceny.html#podpiska">Подписка</a>
           <a class="footer__link" href="#lead-modal" data-sheet-open="lead-modal">Пробное занятие</a>
         </div>
         <div class="footer__col">
@@ -412,11 +339,12 @@
   </div>
   <div class="sheet__body">
     <nav class="sheet__options" aria-label="Разделы">
-      <a class="sheet__option" href="#exams">ОГЭ и ЕГЭ</a>
-      <a class="sheet__option" href="#formaty">Форматы и цены</a>
-      <a class="sheet__option" href="#podpiska">Подписка</a>
-      <a class="sheet__option" href="#calc">Калькулятор баллов</a>
-      <a class="sheet__option" href="#otzyvy">Отзывы</a>
+      <a class="sheet__option sheet__option--current" href="index.html" aria-current="page">Главная</a>
+      <a class="sheet__option" href="oge.html">ОГЭ</a>
+      <a class="sheet__option" href="ege.html">ЕГЭ</a>
+      <a class="sheet__option" href="ceny.html">Форматы и цены</a>
+      <a class="sheet__option" href="kalkulyator.html">Калькулятор баллов</a>
+      <a class="sheet__option" href="otzyvy.html">Отзывы</a>
     </nav>
     <div class="sheet__actions">
       <a class="button button--wide" href="#lead-modal" data-sheet-open="lead-modal">Записаться на пробное</a>

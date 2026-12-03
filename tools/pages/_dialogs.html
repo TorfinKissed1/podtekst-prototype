@@ -1,0 +1,67 @@
+<dialog class="sheet sheet--bottom" id="menu" aria-labelledby="menu-title">
+  <div class="sheet__grabber"></div>
+  <div class="sheet__head">
+    <p class="sheet__title" id="menu-title" tabindex="-1">Меню</p>
+  </div>
+  <div class="sheet__body">
+    <nav class="sheet__options" aria-label="Разделы">
+      <a class="sheet__option" href="index.html">Главная</a>
+      <a class="sheet__option" href="oge.html">ОГЭ</a>
+      <a class="sheet__option" href="ege.html">ЕГЭ</a>
+      <a class="sheet__option" href="ceny.html">Форматы и цены</a>
+      <a class="sheet__option" href="kalkulyator.html">Калькулятор баллов</a>
+      <a class="sheet__option" href="otzyvy.html">Отзывы</a>
+    </nav>
+    <div class="sheet__actions">
+      <a class="button button--wide" href="#lead-modal" data-sheet-open="lead-modal">Записаться на пробное</a>
+      <a class="button button--outline button--wide" href="login.html">Войти</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet--window" id="lead-modal" aria-labelledby="lead-modal-title">
+  <div class="sheet__head">
+    <p class="sheet__title" id="lead-modal-title" tabindex="-1">Пробное занятие</p>
+    <button class="icon-button sheet__close" type="button" data-sheet-close aria-label="Закрыть">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+  <div class="sheet__body modal">
+    <form class="form" method="post" action="#lead-modal" data-lead-form>
+      <div class="trap" aria-hidden="true"><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
+      <div class="field">
+        <label class="field__label" for="modal-name">Имя</label>
+        <input class="field__input" id="modal-name" type="text" name="name" autocomplete="given-name" required data-error-required="Введите имя">
+      </div>
+      <div class="field">
+        <label class="field__label" for="modal-phone">Телефон</label>
+        <input class="field__input" id="modal-phone" type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 123-45-67" required data-phone-mask>
+      </div>
+      <div class="field">
+        <span class="field__label">Экзамен</span>
+        <div class="segmented" role="radiogroup" aria-label="Экзамен">
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ОГЭ"{{oge_checked}}><span class="segmented__label">ОГЭ</span></label>
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ЕГЭ"{{ege_checked}}><span class="segmented__label">ЕГЭ</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="modal-format">Формат</label>
+        <select class="field__input field__input--select" id="modal-format" name="format">
+          <option>Индивидуально</option>
+          <option>В группе</option>
+          <option>Онлайн-курс</option>
+          <option>Консультация</option>
+        </select>
+      </div>
+      <div class="form__actions">
+        <button class="button button--wide" type="submit">Отправить заявку</button>
+        <div class="field field--check">
+          <label class="field__check">
+            <input class="field__check-input" type="checkbox" name="consent" required>
+            <span>Даю согласие на обработку <a href="#">персональных данных</a></span>
+          </label>
+        </div>
+      </div>
+    </form>
+  </div>
+</dialog>

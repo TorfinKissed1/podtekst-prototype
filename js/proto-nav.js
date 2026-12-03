@@ -3,6 +3,11 @@
 
 const PROTO_PAGES = [
   ['index.html', 'Главная'],
+  ['oge.html', 'ОГЭ'],
+  ['ege.html', 'ЕГЭ'],
+  ['ceny.html', 'Форматы и цены'],
+  ['kalkulyator.html', 'Калькулятор'],
+  ['otzyvy.html', 'Отзывы'],
   ['login.html', 'Вход'],
   ['code.html', 'Код из письма'],
   ['cabinet.html', 'Кабинет'],

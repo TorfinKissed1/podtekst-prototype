@@ -1,4 +1,4 @@
-// Главная: параллакс первого экрана, калькулятор баллов, лента отзывов, подстановка формата в заявку.
+// Страницы сайта: параллакс первого экрана, калькулятор баллов, подстановка формата в заявку, появление блоков.
 
 // ---------- Первый экран ----------
 // Слои сцены сдвигаются за мышью на разную глубину (--depth в разметке). На тач-экранах и при
@@ -133,27 +133,6 @@ function initCalc(root) {
 
 document.querySelectorAll('[data-calc]').forEach(initCalc);
 
-// ---------- Отзывы ----------
-// Лента листается пальцем; стрелки на компьютере сдвигают её на одну карточку.
-const reviews = document.querySelector('[data-reviews]');
-
-if (reviews) {
-  const prev = document.querySelector('[data-reviews-prev]');
-  const next = document.querySelector('[data-reviews-next]');
-  const step = () => reviews.firstElementChild.getBoundingClientRect().width
-    + parseFloat(getComputedStyle(reviews).columnGap || 0);
-  const syncArrows = () => {
-    prev.disabled = reviews.scrollLeft <= 1;
-    next.disabled = reviews.scrollLeft + reviews.clientWidth >= reviews.scrollWidth - 1;
-  };
-  const behavior = REDUCED_MOTION.matches ? 'auto' : 'smooth';
-  prev.addEventListener('click', () => reviews.scrollBy({ left: -step(), behavior }));
-  next.addEventListener('click', () => reviews.scrollBy({ left: step(), behavior }));
-  reviews.addEventListener('scroll', syncArrows, { passive: true });
-  window.addEventListener('resize', syncArrows);
-  syncArrows();
-}
-
 // ---------- Заявка ----------
 // Кнопка «Записаться» у формата или экзамена открывает окно заявки с уже выбранным вариантом.
 const leadModal = document.getElementById('lead-modal');
@@ -184,8 +163,10 @@ if (!REDUCED_MOTION.matches && 'IntersectionObserver' in window) {
     });
   }, { rootMargin: '0px 0px -10% 0px' });
 
+  // Сетки карточек проявляются целиком, а не по карточке: на телефоне это ленты, и карточка за краем
+  // ленты оставалась бы сдвинутой вниз, давая ленте вертикальную прокрутку, которая съедает колесо мыши.
   document.querySelectorAll('main .section').forEach((section) => {
-    const items = section.querySelectorAll('.section__head, .section__lead, .format-card, .plan-card, .exam-card, .about__photo, .about__body, .calc__intro, .calc__panel, .review-shot, .lead__intro, .lead__form');
+    const items = section.querySelectorAll('.section__head, .section__lead, .formats, .plans, .exams, .parts, .steps, .reviews, .scales, .about__photo, .about__body, .calc__intro, .calc__panel, .lead__intro, .lead__form');
     items.forEach((item, index) => {
       item.classList.add('reveal');
       item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * REVEAL_STEP}s`);

@@ -1,0 +1,48 @@
+  <section class="section section--sky" id="zayavka">
+    <div class="container lead">
+      <div class="lead__intro">
+        <h2 class="section__title">Запишитесь на пробное занятие</h2>
+        <p class="section__lead">Перезвоню, узнаю цель и подберу формат.</p>
+      </div>
+      <form class="form lead__form" method="post" action="#zayavka">
+        <div class="trap" aria-hidden="true"><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="lead-name">Имя</label>
+            <input class="field__input" id="lead-name" type="text" name="name" autocomplete="given-name" required data-error-required="Введите имя">
+          </div>
+          <div class="field">
+            <label class="field__label" for="lead-phone">Телефон</label>
+            <input class="field__input" id="lead-phone" type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 123-45-67" required data-phone-mask>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <span class="field__label">Экзамен</span>
+            <div class="segmented" role="radiogroup" aria-label="Экзамен">
+              <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ОГЭ"{{oge_checked}}><span class="segmented__label">ОГЭ</span></label>
+              <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ЕГЭ"{{ege_checked}}><span class="segmented__label">ЕГЭ</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="lead-format">Формат</label>
+            <select class="field__input field__input--select" id="lead-format" name="format">
+              <option>Индивидуально</option>
+              <option>В группе</option>
+              <option>Онлайн-курс</option>
+              <option>Консультация</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__actions">
+          <button class="button button--wide" type="submit">Отправить заявку</button>
+          <div class="field field--check">
+            <label class="field__check">
+              <input class="field__check-input" type="checkbox" name="consent" required>
+              <span>Даю согласие на обработку <a href="#">персональных данных</a></span>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>

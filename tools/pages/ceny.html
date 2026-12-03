@@ -1,0 +1,61 @@
+<!-- title: Форматы и цены: Под текст -->
+<!-- description: Индивидуальные занятия, мини-группы, онлайн-курс, подписка на платформу и разовые консультации по русскому языку. -->
+<section class="page-head">
+{{header}}
+  <div class="container page-head__body">
+{{orbit}}
+    <h1 class="page-head__title">Форматы и цены</h1>
+    <p class="page-head__lead">Занятия с репетитором, курс в записи или подписка на платформу. Первое занятие пробное.</p>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="formaty">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Занятия</h2>
+      </div>
+{{formats}}
+    </div>
+  </section>
+
+  <section class="section section--soft" id="podpiska">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Подписка на платформу</h2>
+        <p class="section__lead">Занимаетесь сами, в своём темпе.</p>
+      </div>
+      <div class="plans">
+        <article class="plan-card">
+          <h3 class="plan-card__title">Полная</h3>
+          <p class="plan-card__price">1 490 ₽ <span class="plan-card__unit">в месяц</span></p>
+          <ul class="plan-card__list">
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Видеоуроки по темам</li>
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Тестовая часть с разбором ошибок</li>
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Проверка сочинений</li>
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Разовые консультации</li>
+          </ul>
+          <a class="button plan-card__button" href="login.html">Оформить</a>
+        </article>
+        <article class="plan-card">
+          <h3 class="plan-card__title">Тестовая часть</h3>
+          <p class="plan-card__price">690 ₽ <span class="plan-card__unit">в месяц</span></p>
+          <ul class="plan-card__list">
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Тесты с автопроверкой</li>
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Разбор ошибок</li>
+            <li class="plan-card__item"><svg class="icon icon--s" aria-hidden="true"><use href="#i-check"></use></svg>Подходит для школ</li>
+          </ul>
+          <a class="button button--outline plan-card__button" href="login.html">Оформить</a>
+        </article>
+        <article class="plan-card plan-card--slim">
+          <h3 class="plan-card__title">Разовая консультация</h3>
+          <p class="plan-card__price">1 500 ₽ <span class="plan-card__unit">за 45 минут</span></p>
+          <p class="plan-card__text">Разбор сочинения, сложной темы или плана подготовки.</p>
+          <a class="button button--outline plan-card__button" href="#lead-modal" data-sheet-open="lead-modal" data-lead-format="Консультация">Записаться</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+{{lead}}
+</main>

@@ -66,6 +66,10 @@
   transition: border-color var(--transition);
 }
 
+.header__link--current {
+  border-color: currentColor;
+}
+
 .header__login {
   margin-left: auto;
 }

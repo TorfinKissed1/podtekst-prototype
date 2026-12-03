@@ -152,6 +152,10 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+.sheet__option--current {
+  font-weight: 600;
+}
+
 .sheet__actions {
   display: flex;
   flex-direction: column;

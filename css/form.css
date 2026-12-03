@@ -222,7 +222,7 @@
   justify-content: center;
   gap: var(--space-m);
   text-align: center;
-  background: var(--color-bg-card);
+  background: var(--color-bg);
   border-radius: inherit;
   animation: sent-note-in 0.3s ease-out;
 }

@@ -8,7 +8,8 @@
   right: 0;
   z-index: calc(var(--z-header) + 1);
   display: flex;
-  align-items: flex-start;
+  /* Вкладка по центру экрана: длинный список страниц иначе поднимает её к шапке. */
+  align-items: center;
   max-width: calc(100vw - var(--space-m));
   transform: translate(calc(100% - var(--proto-nav-tab)), -50%);
   transition: transform var(--transition);

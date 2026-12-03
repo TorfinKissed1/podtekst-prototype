@@ -1621,3 +1621,27 @@
 .admin-flip {
   transform: rotate(180deg);
 }
+
+/* На телефоне фильтры по два в ряд, поиск на всю ширину: столбиком они занимали весь первый экран. */
+@media (max-width: 768px) {
+  .admin-filters {
+    gap: var(--space-s) 12px;
+  }
+
+  .admin-filters__item {
+    flex-basis: 130px;
+  }
+
+  .admin-filters__item--wide {
+    flex-basis: 100%;
+  }
+
+  .admin-filters .field__label {
+    font-size: var(--fs-xs);
+  }
+
+  .admin-filters__reset {
+    flex: 1 1 130px;
+    align-self: flex-end;
+  }
+}

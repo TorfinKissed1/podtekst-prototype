@@ -8,6 +8,7 @@ const PROTO_PAGES = [
   ['ceny.html', 'Форматы и цены'],
   ['kalkulyator.html', 'Калькулятор'],
   ['otzyvy.html', 'Отзывы'],
+  ['politika.html', 'Политика данных'],
   ['login.html', 'Вход'],
   ['code.html', 'Код из письма'],
   ['cabinet.html', 'Кабинет'],

@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="../css/base.css?v=683bf876">
-  <link rel="stylesheet" href="../css/header.css?v=fdc65ed8">
-  <link rel="stylesheet" href="../css/hero.css?v=7eb0b4b5">
-  <link rel="stylesheet" href="../css/blocks.css?v=d3a4b743">
-  <link rel="stylesheet" href="../css/form.css?v=73c29470">
-  <link rel="stylesheet" href="../css/sheet.css?v=57af2fde">
-  <link rel="stylesheet" href="../css/proto-nav.css?v=3a248c55">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/blocks.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/sheet.css">
+  <link rel="stylesheet" href="../css/proto-nav.css">
 </head>
 <body>
 <!-- sprite:start -->
@@ -210,7 +210,41 @@
     </div>
   </section>
 
-  <section class="section" id="otzyvy">
+  <section class="section" id="rezultaty">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Результаты учеников</h2>
+      </div>
+      <ul class="results">
+        <li class="result-card">
+          <p class="result-card__score">94</p>
+          <p class="result-card__exam">балла ЕГЭ</p>
+          <p class="result-card__from">Начинали с 61</p>
+          <p class="result-card__name">Аня, 2026</p>
+        </li>
+        <li class="result-card">
+          <p class="result-card__score">5</p>
+          <p class="result-card__exam">по ОГЭ</p>
+          <p class="result-card__from">Начинали с тройки</p>
+          <p class="result-card__name">Дима, 2026</p>
+        </li>
+        <li class="result-card">
+          <p class="result-card__score">87</p>
+          <p class="result-card__exam">баллов ЕГЭ</p>
+          <p class="result-card__from">Начинали с 52</p>
+          <p class="result-card__name">Соня, 2026</p>
+        </li>
+        <li class="result-card">
+          <p class="result-card__score">5</p>
+          <p class="result-card__exam">по ОГЭ</p>
+          <p class="result-card__from">31 балл из 33</p>
+          <p class="result-card__name">Артём, 2025</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="otzyvy">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">Отзывы</h2>
@@ -286,7 +320,7 @@
           <div class="field field--check">
             <label class="field__check">
               <input class="field__check-input" type="checkbox" name="consent" required>
-              <span>Даю согласие на обработку <a href="#">персональных данных</a></span>
+              <span>Даю согласие на обработку <a href="politika.html">персональных данных</a></span>
             </label>
           </div>
         </div>
@@ -327,7 +361,7 @@
     </div>
     <div class="footer__bottom">
       <p>© 2026 Под текст</p>
-      <a class="footer__link" href="#">Политика обработки персональных данных</a>
+      <a class="footer__link" href="politika.html">Политика обработки персональных данных</a>
     </div>
   </div>
 </footer>
@@ -392,7 +426,7 @@
         <div class="field field--check">
           <label class="field__check">
             <input class="field__check-input" type="checkbox" name="consent" required>
-            <span>Даю согласие на обработку <a href="#">персональных данных</a></span>
+            <span>Даю согласие на обработку <a href="politika.html">персональных данных</a></span>
           </label>
         </div>
       </div>
@@ -400,13 +434,13 @@
   </div>
 </dialog>
 
-<script src="../js/shared.js?v=ef3a3cdd"></script>
-<script src="../js/sheets.js?v=b64c9f81"></script>
-<script src="../js/swipe.js?v=8f6b7f82"></script>
-<script src="../js/form-check.js?v=85ef2ca1"></script>
-<script src="../js/phone-mask.js?v=02b01f50"></script>
-<script src="../js/lead-form.js?v=e3812d56"></script>
-<script src="../js/landing.js?v=269f938d"></script>
-<script src="../js/proto-nav.js?v=187afd83"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/sheets.js"></script>
+<script src="../js/swipe.js"></script>
+<script src="../js/form-check.js"></script>
+<script src="../js/phone-mask.js"></script>
+<script src="../js/lead-form.js"></script>
+<script src="../js/landing.js"></script>
+<script src="../js/proto-nav.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Собирает страницы сайта (главная, ОГЭ, ЕГЭ, цены, калькулятор, отзывы) из кусков в tools/pages/.
+"""Собирает страницы сайта (главная, ОГЭ, ЕГЭ, цены, калькулятор, отзывы, политика) из кусков в tools/pages/.
 
     python -X utf8 tools/build-pages.py
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tools" / "pages"
-SITE_PAGES = ["index.html", "oge.html", "ege.html", "ceny.html", "kalkulyator.html", "otzyvy.html"]
+SITE_PAGES = ["index.html", "oge.html", "ege.html", "ceny.html", "kalkulyator.html", "otzyvy.html", "politika.html"]
 
 # Совпадает со шкалой в js/landing.js: индекс массива это первичный балл.
 EGE_SCALE = [

@@ -260,6 +260,42 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- policy: политика обработки данных ---------- */
+.policy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.policy__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.policy__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.policy__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding-left: var(--space-l);
+  list-style: disc;
+}
+
+/* Места, которые заполнит владелец сайта: видно сразу, что текст не окончательный. */
+.policy__blank {
+  padding-inline: var(--space-xs);
+  background: var(--color-sky-soft);
+  border-radius: var(--radius-s);
+}
+
 @media (max-width: 1024px) {
   .parts {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -320,6 +356,11 @@
 }
 
 @media (max-width: 480px) {
+  /* Длинное слово («Персональные», «Калькулятор») при 52 px не влезает в 360 px. */
+  .page-head__title:not(.page-head__title--word) {
+    font-size: 11vw;
+  }
+
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }

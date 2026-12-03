@@ -24,6 +24,7 @@ const PROTO_PAGES = [
   ['admin-prices.html', 'Панель: цены'],
   ['admin-reviewers.html', 'Панель: проверяющие'],
   ['admin-reviews.html', 'Панель: отзывы'],
+  ['reviewer.html', 'Проверяющий: сочинения'],
 ];
 
 function buildProtoNav() {

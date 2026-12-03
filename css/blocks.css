@@ -1,0 +1,545 @@
+/* ============ Блоки главной ============
+   Каждая секция помещается в один экран 1440×900: карточки короткие, без лишних абзацев. */
+
+/* ---------- formats: карточки форматов ---------- */
+.formats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-l);
+}
+
+.format-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+}
+
+.format-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.format-card__icon {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.2;
+}
+
+.format-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.format-card__text {
+  color: var(--color-text-muted);
+}
+
+.format-card__price {
+  margin-top: auto;
+  padding-top: var(--space-m);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  border-top: 1px solid var(--color-line);
+}
+
+.format-card__unit {
+  font-size: var(--fs-s);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.format-card__button {
+  width: 100%;
+}
+
+.format-card--accent {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.format-card--accent .format-card__text,
+.format-card--accent .format-card__unit {
+  color: var(--color-sky);
+}
+
+.format-card--accent .format-card__price {
+  border-color: rgba(248, 244, 239, 0.2);
+}
+
+/* ---------- plans: подписки ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: var(--space-l);
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-l);
+}
+
+.plan-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.plan-card__price {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.plan-card__unit {
+  font-size: var(--fs-s);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.plan-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.plan-card__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--fs-s);
+}
+
+.plan-card__text {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+.plan-card__button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.plan-card--slim {
+  background: transparent;
+  border: 1px solid var(--color-line);
+}
+
+/* ---------- exams: ОГЭ и ЕГЭ ---------- */
+.exams {
+  display: flex;
+  gap: var(--space-l);
+}
+
+.exam-card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: var(--space-xl);
+  background: var(--color-sky-soft);
+  border-radius: var(--radius-l);
+}
+
+.exam-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-bottom: var(--space-l);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.exam-card__title {
+  font-family: var(--font-serif);
+  font-size: 88px;
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.exam-card__grade {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.exam-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  font-size: var(--fs-l);
+}
+
+.exam-card__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.exam-card__item::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.exam-card__button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.exam-card--dark {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+}
+
+.exam-card--dark .exam-card__head {
+  border-color: rgba(248, 244, 239, 0.2);
+}
+
+/* ---------- about: о репетиторе ---------- */
+.about {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.about__photo {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.about__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-l);
+}
+
+.about__body {
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+  min-width: 0;
+}
+
+.about__lead {
+  font-size: var(--fs-l);
+}
+
+.about__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.about__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+/* ---------- calc: калькулятор баллов ---------- */
+.calc {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.calc__intro {
+  display: flex;
+  flex: 1 1 40%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+}
+
+.calc__panel {
+  display: flex;
+  flex: 1 1 60%;
+  flex-direction: column;
+  gap: var(--space-l);
+  min-width: 0;
+  padding: var(--space-xl);
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-l);
+}
+
+.calc__label {
+  font-weight: 500;
+}
+
+.calc__max {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.calc__input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+/* Дорожка залита до бегунка: --fill ставит js/landing.js. */
+.calc__range {
+  flex: 1;
+  height: 4px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-border) var(--fill, 0%));
+  border-radius: var(--radius-pill);
+  appearance: none;
+  cursor: pointer;
+}
+
+.calc__range::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--color-brand);
+  border: 4px solid var(--color-bg-card);
+  border-radius: 50%;
+  appearance: none;
+}
+
+.calc__range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--color-brand);
+  border: 4px solid var(--color-bg-card);
+  border-radius: 50%;
+}
+
+.calc__number {
+  width: 88px;
+  min-height: var(--control-h);
+  font-size: var(--fs-l);
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  transition: border-color var(--transition);
+  appearance: textfield;
+}
+
+.calc__number::-webkit-inner-spin-button,
+.calc__number::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calc__number:focus {
+  border-color: var(--color-brand);
+}
+
+.calc__result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-block: var(--space-l);
+  border-block: 1px solid var(--color-line);
+}
+
+.calc__result-label {
+  color: var(--color-text-muted);
+}
+
+.calc__result-value {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 1;
+}
+
+.calc__result-unit {
+  font-family: var(--font-main);
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+.calc__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.calc__mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-m);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.calc__mark--ok {
+  color: var(--color-text-on-dark);
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+/* ---------- reviews: скриншоты отзывов ---------- */
+.reviews__arrows {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.reviews__lead {
+  margin-top: calc(var(--space-xl) * -0.6);
+  margin-bottom: var(--space-xl);
+}
+
+.reviews {
+  display: flex;
+  gap: var(--space-l);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+/* Место под скриншот переписки: пузыри сообщений вместо текста, пока нет настоящих отзывов. */
+.review-shot {
+  display: flex;
+  flex: 0 0 calc((100% - var(--space-l) * 3) / 4);
+  flex-direction: column;
+  gap: var(--space-s);
+  aspect-ratio: 3 / 4;
+  padding: var(--space-l) var(--space-m);
+  background: var(--color-sky-soft);
+  border-radius: var(--radius-l);
+  scroll-snap-align: start;
+}
+
+.review-shot__bubble {
+  width: var(--w, 60%);
+  height: var(--h, 34px);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-m);
+}
+
+.review-shot__bubble--out {
+  align-self: flex-end;
+  background: var(--color-sky);
+}
+
+/* ---------- lead: заявка ---------- */
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.lead__intro {
+  display: flex;
+  flex: 1 1 40%;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.lead__form {
+  position: relative;
+  flex: 1 1 60%;
+  min-width: 0;
+  padding: var(--space-xl);
+  background: var(--color-bg);
+  border-radius: var(--radius-l);
+}
+
+@media (max-width: 1240px) {
+  .review-shot {
+    flex-basis: calc((100% - var(--space-l) * 2) / 3);
+  }
+}
+
+@media (max-width: 1024px) {
+  .formats,
+  .plans {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .about,
+  .calc,
+  .lead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xl);
+  }
+
+  .exam-card__title {
+    font-size: 64px;
+  }
+}
+
+/* На телефоне карточки форматов, подписок и экзаменов листаются лентой: столбиком секция заняла бы три экрана. */
+@media (max-width: 768px) {
+  .formats,
+  .plans,
+  .exams {
+    display: flex;
+    gap: var(--space-m);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+
+  .format-card,
+  .plan-card,
+  .exam-card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+
+  .format-card,
+  .plan-card,
+  .exam-card,
+  .calc__panel,
+  .lead__form {
+    padding: var(--space-l);
+  }
+
+  .review-shot {
+    flex-basis: 72%;
+  }
+
+  .calc__result-value {
+    font-size: 56px;
+  }
+
+  .exam-card__button,
+  .about__button {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Появление при прокрутке ----------
+   Класс reveal ставит js/landing.js, поэтому без скрипта всё видно сразу. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal--shown {
+  opacity: 1;
+  transform: none;
+}

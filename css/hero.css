@@ -1,0 +1,230 @@
+/* ============ hero ============
+   Первый экран: огромное название, перед ним стопка книг, вокруг овал со звездой из логотипа.
+   Слои (слово, овал, книги) чуть расходятся за мышью (js/hero.js) и появляются по одному. */
+.hero {
+  --hero-word: clamp(96px, min(15.2vw, 24vh), 240px);
+  display: flex;
+  flex-direction: column;
+  min-height: min(max(100svh, 700px), 1000px);
+  overflow: hidden;
+  background: var(--color-sky);
+}
+
+.hero__stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--space-2xl);
+}
+
+.hero__scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(24px, 6vh, 72px);
+}
+
+.hero__word {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: var(--hero-word);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  animation: hero-rise 0.9s ease-out both;
+}
+
+.hero__orbit {
+  position: absolute;
+  /* Центр овала на середине слова: середина слова 0.86 кегля, середина овала 0.216 ширины рисунка.
+     Центр эллипса стоит на 500 из 1020 по ширине рисунка, отсюда сдвиг -49%. */
+  top: calc(var(--hero-word) * (0.86 - 0.216 * 4.7));
+  left: 50%;
+  z-index: 2;
+  width: calc(var(--hero-word) * 4.7);
+  max-width: 98vw;
+  transform: translateX(-49%);
+  pointer-events: none;
+}
+
+.hero__orbit-line {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 1.6;
+  stroke-dasharray: 2600;
+  stroke-dashoffset: 0;
+  animation: hero-draw 1.6s ease-out 0.3s both;
+}
+
+.hero__star {
+  fill: var(--color-brand);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-star 0.6s ease-out 1.5s both;
+}
+
+.hero__books {
+  position: relative;
+  z-index: 3;
+  width: calc(var(--hero-word) * 2.6);
+  max-width: 92vw;
+  margin-top: calc(var(--hero-word) * -0.36);
+  animation: hero-rise 0.9s ease-out 0.45s both;
+}
+
+.hero__intro {
+  position: absolute;
+  bottom: var(--space-2xl);
+  left: var(--gutter);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  max-width: 360px;
+  animation: hero-fade 0.6s ease-out 0.9s both;
+}
+
+.hero__tagline {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__lead {
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.hero__calc {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-2xl);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  width: 240px;
+  padding: var(--space-l);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-l);
+  animation: hero-fade 0.6s ease-out 1.05s both;
+}
+
+.hero__calc-title {
+  font-size: var(--fs-l);
+  line-height: 1.25;
+}
+
+.hero__calc-button {
+  width: 100%;
+}
+
+/* Сдвиг слоёв за мышью задаёт js/hero.js через --shift-x и --shift-y у сцены. */
+.hero__layer {
+  translate: calc(var(--shift-x, 0) * var(--depth)) calc(var(--shift-y, 0) * var(--depth));
+  transition: translate 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+@media (max-width: 1240px) {
+  .hero__intro {
+    max-width: 300px;
+  }
+
+  .hero__lead {
+    font-size: 22px;
+  }
+
+  .hero__calc {
+    width: 210px;
+  }
+}
+
+/* Уже 1024 px подписи и карточка встают под книги, иначе налезают на стопку. */
+@media (max-width: 1024px) {
+  .hero {
+    --hero-word: clamp(80px, 22vw, 150px);
+    min-height: 0;
+  }
+
+  .hero__stage {
+    padding-bottom: var(--section-pad);
+  }
+
+  .hero__scene {
+    margin-top: var(--space-l);
+  }
+
+  .hero__intro,
+  .hero__calc {
+    position: static;
+  }
+
+  .hero__intro {
+    align-items: center;
+    max-width: 520px;
+    margin-top: var(--space-xl);
+    text-align: center;
+  }
+
+  .hero__calc {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: min(520px, 100%);
+    margin-top: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+  }
+
+  .hero__calc-button {
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__lead {
+    font-size: 20px;
+  }
+
+  .hero__intro .button {
+    width: 100%;
+  }
+
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 2600;
+  }
+}
+
+@keyframes hero-star {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-45deg);
+  }
+}

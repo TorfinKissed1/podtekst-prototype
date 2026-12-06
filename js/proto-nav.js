@@ -18,19 +18,6 @@ const PROTO_PAGES = [
   ['cabinet-essays.html', 'Кабинет: сочинения'],
   ['cabinet-consult.html', 'Кабинет: консультации'],
   ['cabinet-plan.html', 'Кабинет: подписка'],
-  ['admin.html', 'Панель: сводка'],
-  ['admin-lessons.html', 'Панель: уроки'],
-  ['admin-lesson.html', 'Панель: урок'],
-  ['admin-tests.html', 'Панель: тесты'],
-  ['admin-test.html', 'Панель: тест'],
-  ['admin-essays.html', 'Панель: сочинения'],
-  ['admin-essay.html', 'Панель: проверка'],
-  ['admin-students.html', 'Панель: ученики'],
-  ['admin-payments.html', 'Панель: оплаты'],
-  ['admin-prices.html', 'Панель: цены'],
-  ['admin-reviewers.html', 'Панель: проверяющие'],
-  ['admin-reviews.html', 'Панель: отзывы'],
-  ['reviewer.html', 'Проверяющий: сочинения'],
 ];
 
 function buildProtoNav() {

@@ -1,0 +1,5 @@
+# Панель управления и кабинет проверяющего: в рабочем сайте это раздел управления WordPress
+html/admin*.html
+html/reviewer.html
+css/admin.css
+js/admin.js

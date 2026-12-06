@@ -11,6 +11,9 @@ const PROTO_PAGES = [
   ['politika.html', 'Политика данных'],
   ['login.html', 'Вход'],
   ['code.html', 'Код из письма'],
+  ['password-reset.html', 'Сброс пароля'],
+  ['password-new.html', 'Новый пароль'],
+  ['password-new.html?expired', 'Новый пароль: ссылка устарела'],
   ['cabinet.html', 'Кабинет'],
   ['cabinet-course.html', 'Кабинет: курс'],
   ['cabinet-lesson.html', 'Кабинет: урок'],
@@ -18,10 +21,13 @@ const PROTO_PAGES = [
   ['cabinet-essays.html', 'Кабинет: сочинения'],
   ['cabinet-consult.html', 'Кабинет: консультации'],
   ['cabinet-plan.html', 'Кабинет: подписка'],
+  ['cabinet-profile.html', 'Кабинет: профиль'],
+  ['cabinet-profile.html?new', 'Профиль: пароль не задан'],
 ];
 
 function buildProtoNav() {
-  const currentFile = location.pathname.split('/').pop() || 'index.html';
+  // Состояния одной страницы (?expired, ?new) идут отдельными пунктами, поэтому сравнивается и адрес с параметрами.
+  const currentFile = (location.pathname.split('/').pop() || 'index.html') + location.search;
 
   const root = document.createElement('div');
   root.className = 'proto-nav';

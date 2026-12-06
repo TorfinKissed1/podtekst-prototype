@@ -35,6 +35,7 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 11l5 5l5 -5 M12 4l0 12"></path></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6 M11 13l9 -9 M15 4h5v5"></path></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"></path></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828 M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87 M3 3l18 18"></path></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 9l1 0 M9 13l6 0 M9 17l6 0"></path></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6l8 0M16 6l4 0M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12l2 0M10 12l10 0M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18l11 0M19 18l1 0"></path></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path></symbol>
@@ -74,7 +75,7 @@
         <span class="logo__word">Под<br>текст</span>
         <span class="logo__tagline">школа русского языка</span>
       </a>
-    <span class="cabinet-top__user"><span class="cabinet-top__avatar" aria-hidden="true">М</span><span class="cabinet-top__name">Маша Ковалёва</span></span>
+    <a class="cabinet-top__user" href="cabinet-profile.html" aria-label="Профиль: Маша Ковалёва"><span class="cabinet-top__avatar" aria-hidden="true">М</span><span class="cabinet-top__name">Маша Ковалёва</span></a>
     <a class="icon-button cabinet-top__exit" href="index.html" aria-label="Выйти"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg></a>
   </div>
 </header>
@@ -87,6 +88,7 @@
       <a class="side-nav__link side-nav__link--current" href="cabinet-essays.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg><span class="side-nav__label">Сочинения</span></a>
       <a class="side-nav__link" href="cabinet-consult.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span class="side-nav__label side-nav__label--long">Консультации</span><span class="side-nav__label side-nav__label--short">Запись</span></a>
       <a class="side-nav__link" href="cabinet-plan.html"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg><span class="side-nav__label">Подписка</span></a>
+      <a class="side-nav__link side-nav__profile" href="cabinet-profile.html"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span class="side-nav__label">Профиль</span></a>
       <a class="side-nav__link side-nav__exit" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg><span class="side-nav__label">Выйти</span></a>
     </nav>
   </aside>

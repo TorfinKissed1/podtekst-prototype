@@ -1,8 +1,17 @@
-// Кабинет ученика и вход на тестовых данных. Каждый раздел ищет свою разметку и без неё ничего не делает,
+// Кабинет ученика на тестовых данных. Каждый раздел ищет свою разметку и без неё ничего не делает,
 // поэтому файл один на все страницы кабинета. Отправка форм здесь только показывает результат:
 // на сайте те же действия уходят на сервер.
 
-const CABINET_EMAIL_KEY = 'pod-tekst-email';
+// Окно подтверждения (sheet--dialog) на телефоне лист снизу, на компьютере окно по центру. Свайп за
+// заголовок (js/swipe.js) нужен только листу, мышью окно по центру тянуть незачем.
+const SHEET_AS_WINDOW = window.matchMedia('(min-width: 769px)');
+document.querySelectorAll('.sheet--dialog').forEach((dialog) => {
+  dialog.addEventListener('pointerdown', (event) => {
+    if (SHEET_AS_WINDOW.matches) {
+      event.stopPropagation();
+    }
+  });
+});
 
 function cabinetIcon(name, extraClass = '') {
   return `<svg class="icon icon--s ${extraClass}" aria-hidden="true"><use href="#${name}"></use></svg>`;
@@ -13,181 +22,6 @@ function toggleOpen(block, button, openClass) {
   const open = !block.classList.contains(openClass);
   block.classList.toggle(openClass, open);
   button.setAttribute('aria-expanded', String(open));
-}
-
-/* ============ Вход: почта ============ */
-const loginForm = document.querySelector('[data-login-form]');
-if (loginForm) {
-  // Слушатели форм висят на document после слушателя form-check.js: неверную форму он уже остановил.
-  // На самой форме слушатель сработал бы раньше проверки.
-  document.addEventListener('submit', (event) => {
-    if (event.target === loginForm && !event.defaultPrevented) {
-      sessionStorage.setItem(CABINET_EMAIL_KEY, loginForm.elements.email.value.trim());
-    }
-  });
-}
-
-/* ============ Вход: код из письма ============ */
-const CODE_LENGTH = 6;
-const RESEND_SECONDS = 59;
-// Те же пороги на сайте считает сервер: 3 попытки на код, код живёт 10 минут, не больше 6 писем в час.
-const CODE_ATTEMPTS = 3;
-const CODE_LIFETIME_MS = 10 * 60 * 1000;
-const CODE_SENDS_PER_HOUR = 6;
-// В прототипе входит любой код, кроме этого: на нём видно ошибку и исчерпанные попытки.
-const DEMO_WRONG_CODE = '000000';
-
-const codeForm = document.querySelector('[data-code-form]');
-if (codeForm) {
-  const cells = [...codeForm.querySelectorAll('.code-cells__cell')];
-  const emailNode = document.querySelector('[data-login-email]');
-  const savedEmail = sessionStorage.getItem(CABINET_EMAIL_KEY);
-  if (savedEmail) {
-    emailNode.textContent = savedEmail;
-  }
-
-  // Вставка и автозаполнение кода из СМС-подсказки приходят одной строкой в первую ячейку.
-  const spreadDigits = (startIndex, digits) => {
-    let index = startIndex;
-    for (const digit of digits) {
-      if (index >= CODE_LENGTH) {
-        break;
-      }
-      cells[index].value = digit;
-      index += 1;
-    }
-    cells[Math.min(index, CODE_LENGTH - 1)].focus();
-  };
-
-  const codeValue = () => cells.map((cell) => cell.value).join('');
-
-  cells.forEach((cell, index) => {
-    cell.addEventListener('input', () => {
-      const digits = cell.value.replace(/\D/g, '');
-      cell.value = '';
-      if (digits) {
-        spreadDigits(index, digits);
-      }
-      if (codeValue().length === CODE_LENGTH) {
-        hideFormError(cells[0]);
-      }
-    });
-
-    cell.addEventListener('keydown', (event) => {
-      if (event.key === 'Backspace' && !cell.value && index > 0) {
-        cells[index - 1].value = '';
-        cells[index - 1].focus();
-        event.preventDefault();
-      } else if (event.key === 'ArrowLeft' && index > 0) {
-        cells[index - 1].focus();
-      } else if (event.key === 'ArrowRight' && index < CODE_LENGTH - 1) {
-        cells[index + 1].focus();
-      }
-    });
-
-    cell.addEventListener('paste', (event) => {
-      event.preventDefault();
-      spreadDigits(index, event.clipboardData.getData('text').replace(/\D/g, ''));
-    });
-  });
-
-  const submitButton = codeForm.querySelector('[type="submit"]');
-  let attemptsLeft = CODE_ATTEMPTS;
-  let codeSentAt = Date.now();
-  let sendsThisHour = 1;
-
-  const setCodeLocked = (locked) => {
-    cells.forEach((cell) => {
-      cell.disabled = locked;
-    });
-    submitButton.disabled = locked;
-  };
-
-  const clearCells = () => {
-    cells.forEach((cell) => {
-      cell.value = '';
-    });
-  };
-
-  const attemptsWord = (count) => (count === 1 ? 'Осталась 1 попытка' : `Осталось ${count} попытки`);
-
-  // Срабатывает раньше перехода из proto-nav.js: тот подключён последним.
-  codeForm.addEventListener('submit', (event) => {
-    const code = codeValue();
-    if (code.length < CODE_LENGTH) {
-      event.preventDefault();
-      showFormError(cells[0], code ? 'Код состоит из 6 цифр' : 'Введите код из письма');
-      cells.find((cell) => !cell.value).focus();
-      return;
-    }
-    if (Date.now() - codeSentAt > CODE_LIFETIME_MS) {
-      event.preventDefault();
-      setCodeLocked(true);
-      showFormError(cells[0], 'Код больше не действует. Запросите новый');
-      return;
-    }
-    if (code !== DEMO_WRONG_CODE) {
-      return;
-    }
-    event.preventDefault();
-    attemptsLeft -= 1;
-    clearCells();
-    if (attemptsLeft > 0) {
-      showFormError(cells[0], `Неверный код. ${attemptsWord(attemptsLeft)}`);
-      cells[0].focus();
-    } else {
-      setCodeLocked(true);
-      showFormError(cells[0], 'Код больше не действует. Запросите новый');
-    }
-  });
-
-  const resendButton = document.querySelector('[data-resend-button]');
-  const resendTimer = document.querySelector('[data-resend-timer]');
-  let resendLeft = RESEND_SECONDS;
-  let resendInterval = 0;
-
-  const tick = () => {
-    resendTimer.textContent = `через 0:${String(resendLeft).padStart(2, '0')}`;
-    if (resendLeft === 0) {
-      window.clearInterval(resendInterval);
-      resendTimer.hidden = true;
-      resendButton.disabled = false;
-    }
-    resendLeft -= 1;
-  };
-
-  const startTimer = () => {
-    resendLeft = RESEND_SECONDS;
-    resendButton.disabled = true;
-    resendTimer.hidden = false;
-    tick();
-    resendInterval = window.setInterval(tick, 1000);
-  };
-
-  resendButton.addEventListener('click', () => {
-    let note = document.querySelector('.auth__note');
-    if (!note) {
-      note = document.createElement('p');
-      note.className = 'auth__note';
-      note.setAttribute('role', 'status');
-      resendButton.parentElement.after(note);
-    }
-    if (sendsThisHour >= CODE_SENDS_PER_HOUR) {
-      note.textContent = 'Слишком много запросов. Попробуйте через час';
-      resendButton.disabled = true;
-      return;
-    }
-    sendsThisHour += 1;
-    attemptsLeft = CODE_ATTEMPTS;
-    codeSentAt = Date.now();
-    clearCells();
-    setCodeLocked(false);
-    hideFormError(cells[0]);
-    note.textContent = 'Новый код отправлен';
-    startTimer();
-  });
-
-  startTimer();
 }
 
 /* ============ Курс: темы ============ */
@@ -491,12 +325,26 @@ if (consultForm) {
     closeSheet(dialog);
   });
 
+  const cancelDialog = document.getElementById('record-cancel');
+  let recordToCancel = null;
+
   records.addEventListener('click', (event) => {
     const cancel = event.target.closest('[data-record-cancel]');
     if (!cancel) {
       return;
     }
-    const record = cancel.closest('.record');
+    recordToCancel = cancel.closest('.record');
+    const day = recordToCancel.querySelector('.record__day').textContent;
+    const month = MONTHS_GEN[MONTHS_SHORT.indexOf(recordToCancel.querySelector('.record__month').textContent)];
+    const time = recordToCancel.querySelector('.record__time').textContent.toLowerCase();
+    const topic = recordToCancel.querySelector('.record__topic').textContent;
+    cancelDialog.querySelector('[data-cancel-what]').textContent = `${day} ${month}, ${time}. ${topic}`;
+    openSheet(cancelDialog);
+  });
+
+  cancelDialog.querySelector('[data-cancel-confirm]').addEventListener('click', () => {
+    const record = recordToCancel;
+    closeSheet(cancelDialog);
     fadeOut([record]).then(() => {
       record.remove();
       if (!records.children.length) {

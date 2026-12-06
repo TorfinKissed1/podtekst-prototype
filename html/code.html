@@ -35,6 +35,7 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 11l5 5l5 -5 M12 4l0 12"></path></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6 M11 13l9 -9 M15 4h5v5"></path></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"></path></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828 M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87 M3 3l18 18"></path></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 9l1 0 M9 13l6 0 M9 17l6 0"></path></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6l8 0M16 6l4 0M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12l2 0M10 12l10 0M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18l11 0M19 18l1 0"></path></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path></symbol>
@@ -74,7 +75,7 @@
         <span class="logo__tagline">школа русского языка</span>
       </a>
   <section class="auth__card" aria-labelledby="code-title">
-    <a class="auth__back" href="login.html"><svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Изменить почту</a>
+    <a class="auth__back" href="login.html?mode=code"><svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Изменить почту</a>
     <h1 class="auth__title" id="code-title">Введите код</h1>
     <p class="auth__text">Код отправлен на <span class="auth__email" data-login-email>masha.kovaleva@mail.ru</span></p>
     <form class="form" action="cabinet.html" method="post" data-code-form>
@@ -102,7 +103,7 @@
 <script src="../js/sheets.js?v=b64c9f81"></script>
 <script src="../js/swipe.js?v=8f6b7f82"></script>
 <script src="../js/form-check.js?v=85ef2ca1"></script>
-<script src="../js/cabinet.js?v=116d0428"></script>
+<script src="../js/auth.js"></script>
 <script src="../js/proto-nav.js?v=b0ef8d47"></script>
 </body>
 </html>

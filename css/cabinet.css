@@ -355,6 +355,11 @@
   line-height: 1.2;
 }
 
+/* Заголовок раздела в одну строку ниже кнопки: стоят по одной линии, по середине. */
+.cabinet__section .cabinet__head {
+  align-items: center;
+}
+
 .cabinet__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -424,8 +429,9 @@
     font-size: 30px;
   }
 
+  /* Планшет: карточки главной по две в ряд, в одну колонку они встают с 700 px. */
   .cabinet__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cabinet__actions .button {
@@ -434,6 +440,12 @@
 
   .cabinet__cta {
     width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .cabinet__grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -503,7 +515,7 @@
     min-width: 0;
     min-height: var(--tabbar-h);
     padding: 0 2px;
-    font-size: 11px;
+    font-size: var(--fs-xs);
     color: var(--color-text-muted);
     border: 0;
     border-radius: 0;
@@ -530,6 +542,17 @@
 
   .side-nav__label--short {
     display: inline;
+  }
+}
+
+/* Узкий телефон (360 px): без боковых полей у вкладок подпись «Сочинения» в 13 px помещается целиком. */
+@media (max-width: 380px) {
+  .side-nav {
+    padding-inline: 0;
+  }
+
+  .side-nav__link {
+    padding-inline: 0;
   }
 }
 
@@ -1888,20 +1911,29 @@
 }
 
 /* ============ settings: профиль ============ */
-/* Две колонки панелей разной высоты, на узком экране одна: порядок тот же. */
+/* Четыре панели сеткой 2×2: панели одного ряда одной высоты, ряды начинаются на одной линии.
+   Сетка заполняется по колонкам, поэтому порядок в разметке и на узком экране тот же: колонка
+   за колонкой. Обёртка колонки в раскладке не участвует. */
 .settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
   gap: var(--space-l);
 }
 
 .settings__col {
-  display: flex;
-  flex: 1 1 380px;
-  flex-direction: column;
-  gap: var(--space-l);
-  min-width: 0;
+  display: contents;
+}
+
+/* Форма занимает остаток панели, и кнопки соседних панелей встают на одной высоте. */
+.settings__form {
+  flex: 1 1 auto;
+}
+
+/* Кнопки без формы (выход) стоят сразу под заголовком, а не у нижнего края растянутой панели. */
+.settings__actions {
+  margin-top: 0;
 }
 
 .settings__row {
@@ -1935,9 +1967,11 @@
   animation: cabinet-fade-in 0.3s ease-out;
 }
 
-@media (max-width: 768px) {
-  .settings__row .button {
-    flex: 1 1 100%;
+@media (max-width: 700px) {
+  .settings {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
   }
 }
 

@@ -5,20 +5,40 @@
   /* Кегль короткого слова (ОГЭ, ЕГЭ): от ширины экрана, но не больше четверти его высоты,
      иначе на ноутбуке 1280×720 шапка страницы выше экрана. */
   --word-size: clamp(120px, min(19vw, 25vh), 260px);
+  --color-text-muted: var(--color-text-muted-strong);
   position: relative;
   overflow: hidden;
   background: var(--color-sky);
 }
 
+/* Всё от левого края: заголовок слева, подзаголовок справа у нижней линии заголовка; когда в строку
+   не помещаются, подзаголовок переносится под заголовок сам. */
 .page-head__body {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-l);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-l) var(--space-2xl);
   padding-top: var(--space-xl);
-  text-align: center;
   padding-bottom: var(--section-pad);
+}
+
+/* Страница экзамена: слева слово в овале, справа подзаголовок и факты. */
+.page-head__body--word {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.page-head__aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-l);
+  min-width: 0;
+  max-width: 520px;
 }
 
 .page-head__title {
@@ -41,7 +61,7 @@
 .page-head__lead {
   position: relative;
   z-index: 1;
-  max-width: 560px;
+  max-width: 440px;
   font-size: var(--fs-l);
   animation: page-head-fade 0.6s ease-out 0.3s both;
 }
@@ -51,8 +71,11 @@
   max-width: 100%;
 }
 
-/* Овал выше и ниже слова примерно на треть кегля: отступ, чтобы он не перечёркивал подзаголовок. */
+/* Овал выше и ниже слова примерно на треть кегля и шире его на четверть с каждой стороны: отступы,
+   чтобы он не перечёркивал соседний текст и не уходил за левый край экрана. */
 .page-head__heading--word {
+  flex: none;
+  margin-inline: calc(var(--word-size) * 0.45);
   padding-block: calc(var(--word-size) * 0.3);
 }
 
@@ -91,30 +114,24 @@
   animation: page-head-star 0.6s ease-out 1.3s both;
 }
 
+/* Факты строками: подпись слева, значение справа. На любой ширине строка одна, без лесенки. */
 .page-head__facts {
-  position: relative;
-  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-l) var(--space-2xl);
-  justify-content: center;
-  margin-top: var(--space-m);
-  padding-top: var(--space-l);
-  border-top: 1px solid var(--color-line);
+  flex-direction: column;
   animation: page-head-fade 0.6s ease-out 0.5s both;
 }
 
 .page-head__fact {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-block: 12px;
+  border-top: 1px solid var(--color-line);
 }
 
-.page-head__fact-value {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  line-height: 1.1;
+.page-head__fact:last-child {
+  border-bottom: 1px solid var(--color-line);
 }
 
 .page-head__fact-label {
@@ -122,68 +139,121 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- parts: из чего состоит экзамен ---------- */
-/* ОГЭ из четырёх частей, ЕГЭ из трёх: обе встают в один ряд. */
-.parts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-l);
+.page-head__fact-value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+  text-align: right;
 }
 
-.part-card {
+/* ---------- exam-parts, part: из чего состоит экзамен ----------
+   Заголовок в левой колонке, справа части экзамена строками: баллы и их доля в максимуме отрезком
+   (--share), название с номерами заданий, пояснение. */
+.exam-parts {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  padding: var(--space-xl);
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-l);
+  align-items: flex-start;
+  gap: var(--space-xl) var(--space-2xl);
 }
 
-.part-card__task {
-  margin-bottom: var(--space-s);
+.exam-parts__title {
+  flex: 0 0 320px;
+}
+
+.parts {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: var(--space-s) var(--space-xl);
+  padding-block: var(--space-l);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.part__points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-s);
+  font-size: var(--fs-s);
+}
+
+.part__points-value {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+/* Часть без баллов (итоговое сочинение на зачёт): слово вместо числа. */
+.part__points-value--word {
+  font-size: 32px;
+  line-height: 44px;
+}
+
+.part__track {
+  flex: 0 0 100%;
+  height: 2px;
+  margin-top: var(--space-m);
+  background: var(--color-line);
+}
+
+.part__fill {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  background: var(--color-brand);
+}
+
+.part__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.part__task {
+  margin-top: var(--space-xs);
   font-size: var(--fs-s);
   color: var(--color-text-muted);
 }
 
-.part-card__title {
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  font-weight: 500;
+.part__text {
+  padding-top: 2px;
 }
 
-.part-card__text {
-  color: var(--color-text-muted);
-}
-
-.part-card__points {
-  margin-top: auto;
-  padding-top: var(--space-m);
-  font-family: var(--font-serif);
-  font-size: var(--fs-h3);
-  border-top: 1px solid var(--color-line);
-}
-
-/* ---------- steps: как готовимся ---------- */
+/* ---------- steps: как готовимся ----------
+   Порядок показывает линия с точками, а не номера: слева направо, на телефоне сверху вниз. */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-xl);
 }
 
 .step {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-s);
-  padding-top: var(--space-l);
+  padding: var(--space-l) var(--space-xl) 0 0;
   border-top: 1px solid var(--color-border-strong);
 }
 
-.step__num {
-  margin-bottom: var(--space-s);
-  font-family: var(--font-serif);
-  font-size: 56px;
-  line-height: 1;
+.step::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--color-brand);
+  border-radius: 50%;
 }
 
 .step__title {
@@ -297,7 +367,8 @@
 
 /* ---------- score-calc: калькулятор баллов ----------
    Слева ввод по заданиям и критериям (или суммой), справа итог. Группы рисует js/calc.js из данных экзамена.
-   До 1024 px итог уходит под ввод, а пока листаешь задания, внизу экрана держится полоса с баллом. */
+   На планшете (701-1024 px) итог остаётся рядом с вводом узкой колонкой. До 700 px итог уходит под ввод,
+   а пока листаешь задания, внизу экрана держится полоса с баллом. */
 .score-calc__head {
   align-items: center;
 }
@@ -465,12 +536,13 @@
   color: var(--color-text-muted);
 }
 
-/* Четыре места под баллы 0-3 в каждой строке: нули критериев стоят одним столбиком. */
+/* Четыре места под баллы 0-3 в каждой строке: нули критериев стоят одним столбиком.
+   Кнопка 44 px, зазор 8 px: под палец на любой ширине. */
 .score-calc__points {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(4, var(--point-size, 44px));
-  gap: var(--space-xs);
+  grid-template-columns: repeat(4, var(--tap));
+  gap: var(--space-s);
 }
 
 .score-calc__point {
@@ -493,8 +565,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--point-size, 44px);
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   font-weight: 500;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -804,7 +876,27 @@
   position: static;
 }
 
+/* Планшет: итог узкой колонкой рядом с вводом, карточка плотнее. */
 @media (max-width: 1024px) {
+  .score-calc__body {
+    gap: var(--space-l);
+  }
+
+  .score-calc__inputs {
+    padding: var(--space-l);
+  }
+
+  .score-calc__result {
+    flex-basis: 300px;
+    padding: var(--space-l);
+  }
+
+  .score-calc__value {
+    font-size: 88px;
+  }
+}
+
+@media (max-width: 700px) {
   .score-calc__body {
     flex-direction: column;
     align-items: stretch;
@@ -913,9 +1005,20 @@
   }
 }
 
+/* Узкий телефон: поля карточки меньше, длинное название критерия переносится по слогам, чтобы
+   четыре кнопки по 44 px с зазором 8 px остались в одной строке с ним. */
 @media (max-width: 400px) {
-  .score-calc__points {
-    --point-size: 40px;
+  .score-calc__inputs {
+    padding-inline: 12px;
+  }
+
+  .score-calc__criterion {
+    gap: var(--space-s);
+  }
+
+  .score-calc__criterion-name {
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -956,8 +1059,35 @@
 }
 
 @media (max-width: 1024px) {
+  /* Слово в овале и факты уже не помещаются рядом: факты уходят под слово. */
+  .page-head__body--word {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .page-head__aside {
+    flex: none;
+    align-self: stretch;
+    max-width: 560px;
+  }
+
+  .exam-parts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-parts__title {
+    flex-basis: auto;
+  }
+
+  .parts {
+    flex-basis: auto;
+  }
+
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
   }
 
   .scales {
@@ -975,95 +1105,88 @@
     padding-top: var(--space-l);
   }
 
-  /* Три факта в одну строку равными колонками, без переноса третьего вниз. */
-  .page-head__facts {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
-    gap: var(--space-s);
-    width: 100%;
+  /* Овал не уже 340 px и на телефоне шире слова на треть экрана: слово встаёт по центру. */
+  .page-head__heading--word {
+    align-self: center;
+    margin-inline: 0;
   }
 
+  .page-head__aside {
+    gap: var(--space-m);
+    max-width: none;
+  }
+
+  /* Звезда над правым краем заголовка, а не сбоку от него: сбоку она уходила за экран. */
   .page-head__spark {
-    top: -4px;
-    right: -22px;
+    top: -20px;
+    right: 0;
     width: 22px;
   }
 
+  .page-head__fact {
+    padding-block: 10px;
+  }
+
   .page-head__fact-value {
-    font-size: 22px;
-    white-space: nowrap;
-  }
-
-  .page-head__fact-label {
-    font-size: var(--fs-xs);
-    line-height: 1.3;
-  }
-
-  /* На телефоне части экзамена идут строками с линией сверху, а не карточками: четыре части
-     помещаются в экран. Баллы в одной строке с номером задания. */
-  .parts {
-    gap: 0;
-  }
-
-  .part-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px var(--space-m);
-    padding: 12px 0;
-    background: none;
-    border: 0;
-    border-top: 1px solid var(--color-line);
-    border-radius: 0;
-  }
-
-  .part-card:last-child {
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .part-card__task {
-    margin-bottom: 0;
-  }
-
-  .part-card__points {
-    grid-row: 1;
-    grid-column: 2;
-    margin-top: 0;
-    padding-top: 0;
     font-size: var(--fs-l);
-    border-top: 0;
   }
 
-  .part-card__title,
-  .part-card__text {
-    grid-column: 1 / -1;
+  /* Часть экзамена в два этажа: баллы слева, справа название, задания и пояснение. */
+  .part {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 2px var(--space-m);
+    padding-block: var(--space-m);
   }
 
-  .part-card__text {
-    font-size: var(--fs-s);
-  }
-
-  /* Шаги списком: цифра слева от заголовка, чтобы четыре шага влезали в экран. */
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-m);
-  }
-
-  .step {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: var(--space-xs) var(--space-m);
-    padding-top: var(--space-m);
-  }
-
-  .step__num {
+  .part__points {
     grid-row: span 2;
-    margin-bottom: 0;
-    font-size: 36px;
+    font-size: var(--fs-xs);
+  }
+
+  .part__points-value {
+    flex: 0 0 100%;
+    font-size: 32px;
+  }
+
+  .part__points-value--word {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .part__track {
+    margin-top: var(--space-s);
+  }
+
+  .part__text {
+    font-size: var(--fs-s);
   }
 
   .scale__table {
     grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  }
+}
+
+/* Шаги сверху вниз: линия слева, точка у каждого шага. */
+@media (max-width: 700px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    border-left: 1px solid var(--color-border-strong);
+  }
+
+  .step {
+    gap: var(--space-xs);
+    padding: 0 0 var(--space-l) var(--space-l);
+    border-top: 0;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step::before {
+    top: 8px;
+    left: -5px;
   }
 }
 

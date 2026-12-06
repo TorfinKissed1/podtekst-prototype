@@ -173,7 +173,8 @@
   border-bottom: 1px solid var(--color-line);
 }
 
-/* Переключатель из нескольких вариантов (ОГЭ / ЕГЭ, формат): радиокнопки под видом таблеток. */
+/* Переключатель из нескольких вариантов (ОГЭ / ЕГЭ, формат, отбор отзывов): радиокнопки одной
+   рамкой. Вид один на сайте и в кабинете: скругление как у полей и кнопок. */
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
@@ -182,14 +183,14 @@
   color: var(--color-text);
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-s);
 }
 
 .segmented__option {
   position: relative;
 }
 
-/* Нажимаемое место выше таблетки на 2 px с каждой стороны: вместе выходит 44 px. */
+/* Нажимаемое место выше варианта на 2 px с каждой стороны: вместе выходит 44 px. */
 .segmented__option::after {
   content: "";
   position: absolute;
@@ -210,7 +211,7 @@
   padding: 0 var(--space-l);
   font-size: var(--fs-s);
   font-weight: 500;
-  border-radius: var(--radius-pill);
+  border-radius: 5px;
   transition: background-color var(--transition), color var(--transition);
 }
 
@@ -230,12 +231,11 @@
   }
 }
 
-/* Переключатель во всю ширину поля: та же высота и скругление, что у полей ввода, варианты поровну.
+/* Переключатель во всю ширину поля: та же высота, что у полей ввода, варианты поровну.
    --grid раскладывает варианты по два в ряд (формат занятий в заявке). */
 .segmented--fill {
   display: flex;
   width: 100%;
-  border-radius: var(--radius-s);
 }
 
 .segmented--grid {
@@ -255,7 +255,6 @@
   min-height: calc(var(--control-h) - 10px);
   padding: 0 var(--space-s);
   text-align: center;
-  border-radius: 5px;
 }
 
 /* Экран «Заявка отправлена» поверх формы (js/lead-form.js). */

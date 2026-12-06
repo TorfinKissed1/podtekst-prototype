@@ -92,7 +92,7 @@
       </a>
     </div>
   </header>
-  <div class="container page-head__body">
+  <div class="container page-head__body page-head__body--word">
     <div class="page-head__heading page-head__heading--word">
     <svg class="page-head__orbit" viewBox="0 0 1020 440" aria-hidden="true">
       <path class="page-head__orbit-line" transform="rotate(-9 500 220)" d="M458.2 409.3 A480 190 0 1 1 956.5 161.3"/>
@@ -100,39 +100,45 @@
     </svg>
     <h1 class="page-head__title page-head__title--word">ЕГЭ</h1>
     </div>
-    <p class="page-head__lead">Русский язык, 10-11 класс. Тестовая часть и сочинение по критериям.</p>
-    <ul class="page-head__facts">
-      <li class="page-head__fact"><span class="page-head__fact-value">3 ч 30 мин</span><span class="page-head__fact-label">длится экзамен</span></li>
-      <li class="page-head__fact"><span class="page-head__fact-value">50</span><span class="page-head__fact-label">первичных баллов максимум</span></li>
-      <li class="page-head__fact"><span class="page-head__fact-value">Допуск</span><span class="page-head__fact-label">итоговое сочинение в декабре</span></li>
-    </ul>
+    <div class="page-head__aside">
+      <p class="page-head__lead">Русский язык, 10-11 класс. Тестовая часть и сочинение по критериям.</p>
+      <ul class="page-head__facts">
+        <li class="page-head__fact"><span class="page-head__fact-label">Длится</span><span class="page-head__fact-value">3 ч 30 мин</span></li>
+        <li class="page-head__fact"><span class="page-head__fact-label">Максимум</span><span class="page-head__fact-value">50 первичных баллов</span></li>
+        <li class="page-head__fact"><span class="page-head__fact-label">Допуск</span><span class="page-head__fact-value">итоговое сочинение в декабре</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <main>
   <section class="section" id="sostav">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Из чего состоит экзамен</h2>
-      </div>
+    <div class="container exam-parts">
+      <h2 class="section__title exam-parts__title">Из чего состоит экзамен</h2>
       <ul class="parts">
-        <li class="part-card">
-          <p class="part-card__task">Задания 1-26</p>
-          <h3 class="part-card__title">Тестовая часть</h3>
-          <p class="part-card__text">Орфоэпия, орфография, пунктуация и работа с текстом. Задания 8 и 22 стоят до 2 баллов.</p>
-          <p class="part-card__points">28 баллов</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value">28</span> баллов<span class="part__track" style="--share: 56%" aria-hidden="true"><span class="part__fill"></span></span></p>
+          <div class="part__body">
+            <h3 class="part__title">Тестовая часть</h3>
+            <p class="part__task">задания 1-26</p>
+          </div>
+          <p class="part__text">Орфоэпия, орфография, пунктуация и работа с текстом. Задания 8 и 22 стоят до 2 баллов.</p>
         </li>
-        <li class="part-card">
-          <p class="part-card__task">Задание 27</p>
-          <h3 class="part-card__title">Сочинение по тексту</h3>
-          <p class="part-card__text">Позиция автора, комментарий с двумя примерами из текста и своё отношение.</p>
-          <p class="part-card__points">22 балла</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value">22</span> балла<span class="part__track" style="--share: 44%" aria-hidden="true"><span class="part__fill"></span></span></p>
+          <div class="part__body">
+            <h3 class="part__title">Сочинение по тексту</h3>
+            <p class="part__task">задание 27</p>
+          </div>
+          <p class="part__text">Позиция автора, комментарий с двумя примерами из текста и своё отношение.</p>
         </li>
-        <li class="part-card">
-          <p class="part-card__task">Декабрь</p>
-          <h3 class="part-card__title">Итоговое сочинение</h3>
-          <p class="part-card__text">Без зачёта к экзамену не допускают.</p>
-          <p class="part-card__points">Зачёт</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value part__points-value--word">Зачёт</span></p>
+          <div class="part__body">
+            <h3 class="part__title">Итоговое сочинение</h3>
+            <p class="part__task">в декабре</p>
+          </div>
+          <p class="part__text">Без зачёта к экзамену не допускают.</p>
         </li>
       </ul>
     </div>
@@ -145,22 +151,18 @@
       </div>
       <ol class="steps">
         <li class="step">
-          <span class="step__num">1</span>
           <h3 class="step__title">Пробное занятие</h3>
           <p class="step__text">Смотрим, на каких заданиях теряются баллы.</p>
         </li>
         <li class="step">
-          <span class="step__num">2</span>
           <h3 class="step__title">План по темам</h3>
           <p class="step__text">Начинаем с ошибок, которые стоят больше всего.</p>
         </li>
         <li class="step">
-          <span class="step__num">3</span>
           <h3 class="step__title">Тесты на платформе</h3>
           <p class="step__text">Автопроверка и разбор каждой ошибки.</p>
         </li>
         <li class="step">
-          <span class="step__num">4</span>
           <h3 class="step__title">Сочинения с проверкой</h3>
           <p class="step__text">Оценка по критериям и комментарий в кабинете.</p>
         </li>
@@ -238,6 +240,11 @@
       <div class="lead__intro">
         <h2 class="section__title">Запишитесь на пробное занятие</h2>
         <p class="section__lead">Перезвоню, узнаю цель и подберу формат.</p>
+        <ul class="lead__list">
+          <li class="lead__item">Пробное занятие проходит онлайн, по видеосвязи</li>
+          <li class="lead__item">Решаем задания и смотрим, где теряются баллы</li>
+          <li class="lead__item">После занятия у вас план по темам</li>
+        </ul>
       </div>
       <form class="form lead__form" method="post" action="#zayavka">
         <div class="trap" aria-hidden="true"><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>

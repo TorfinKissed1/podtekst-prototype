@@ -2,17 +2,6 @@
 // поэтому файл один на все страницы кабинета. Отправка форм здесь только показывает результат:
 // на сайте те же действия уходят на сервер.
 
-// Окно подтверждения (sheet--dialog) на телефоне лист снизу, на компьютере окно по центру. Свайп за
-// заголовок (js/swipe.js) нужен только листу, мышью окно по центру тянуть незачем.
-const SHEET_AS_WINDOW = window.matchMedia('(min-width: 769px)');
-document.querySelectorAll('.sheet--dialog').forEach((dialog) => {
-  dialog.addEventListener('pointerdown', (event) => {
-    if (SHEET_AS_WINDOW.matches) {
-      event.stopPropagation();
-    }
-  });
-});
-
 function cabinetIcon(name, extraClass = '') {
   return `<svg class="icon icon--s ${extraClass}" aria-hidden="true"><use href="#${name}"></use></svg>`;
 }

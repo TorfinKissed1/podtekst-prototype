@@ -1,6 +1,7 @@
 /* ============ Переменные ============
-   Брейкпоинты (числами, переменные в @media не работают): 1240, 1024, 768, 480, 380.
-   С 1024 px и уже шапка сворачивается в кнопку меню. */
+   Брейкпоинты (числами, переменные в @media не работают): 1240, 1024, 768, 700, 480, 380.
+   С 1024 px и уже шапка сворачивается в кнопку меню. До 768 px телефонная схема окон, кнопок и
+   отступов; раскладка в одну колонку и ленты начинаются с 700 px, чтобы планшет 768 px стоял в две. */
 :root {
   --color-bg: #f1ebe6;
   --color-bg-card: #f8f4ef;
@@ -11,6 +12,8 @@
   --color-brand-press: #172c45;
   --color-text: #1f3a5a;
   --color-text-muted: #5d6c80;
+  /* Приглушённый текст на голубом фоне: обычный даёт там 2.9:1, этот 4.97:1 (на светло-голубом 6.7:1). */
+  --color-text-muted-strong: #3a4960;
   --color-text-on-dark: #f8f4ef;
   --color-border: #d3ccc2;
   --color-border-strong: #1f3a5a;
@@ -254,6 +257,11 @@ select:focus-visible {
 
 .section--soft {
   background: var(--color-sky-soft);
+}
+
+.section--sky,
+.section--soft {
+  --color-text-muted: var(--color-text-muted-strong);
 }
 
 .section--dark {

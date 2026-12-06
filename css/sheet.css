@@ -41,15 +41,6 @@
   padding: var(--space-l) var(--space-l) 0;
 }
 
-/* Заголовка нет (экран «Оплата прошла»): в строке один крестик справа. */
-.sheet__head--bare {
-  justify-content: flex-end;
-}
-
-.sheet__head--bare + .sheet__body {
-  padding-top: 0;
-}
-
 .sheet__title {
   font-family: var(--font-serif);
   font-size: var(--fs-h3);

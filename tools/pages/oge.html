@@ -3,48 +3,56 @@
 <!-- exam: oge -->
 <section class="page-head">
 {{header}}
-  <div class="container page-head__body">
+  <div class="container page-head__body page-head__body--word">
 {{orbit}}
     <h1 class="page-head__title page-head__title--word">ОГЭ</h1>
-    <p class="page-head__lead">Русский язык, 9 класс. Изложение, тест и сочинение без потерянных баллов.</p>
-    <ul class="page-head__facts">
-      <li class="page-head__fact"><span class="page-head__fact-value">3 ч 55 мин</span><span class="page-head__fact-label">длится экзамен</span></li>
-      <li class="page-head__fact"><span class="page-head__fact-value">37</span><span class="page-head__fact-label">первичных баллов максимум</span></li>
-      <li class="page-head__fact"><span class="page-head__fact-value">Допуск</span><span class="page-head__fact-label">итоговое собеседование</span></li>
-    </ul>
+    <div class="page-head__aside">
+      <p class="page-head__lead">Русский язык, 9 класс. Изложение, тест и сочинение без потерянных баллов.</p>
+      <ul class="page-head__facts">
+        <li class="page-head__fact"><span class="page-head__fact-label">Длится</span><span class="page-head__fact-value">3 ч 55 мин</span></li>
+        <li class="page-head__fact"><span class="page-head__fact-label">Максимум</span><span class="page-head__fact-value">37 первичных баллов</span></li>
+        <li class="page-head__fact"><span class="page-head__fact-label">Допуск</span><span class="page-head__fact-value">итоговое собеседование</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <main>
   <section class="section" id="sostav">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Из чего состоит экзамен</h2>
-      </div>
+    <div class="container exam-parts">
+      <h2 class="section__title exam-parts__title">Из чего состоит экзамен</h2>
       <ul class="parts">
-        <li class="part-card">
-          <p class="part-card__task">Задание 1</p>
-          <h3 class="part-card__title">Сжатое изложение</h3>
-          <p class="part-card__text">Текст звучит дважды, нужно передать главное своими словами.</p>
-          <p class="part-card__points">6 баллов</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value">6</span> баллов<span class="part__track" style="--share: 16%" aria-hidden="true"><span class="part__fill"></span></span></p>
+          <div class="part__body">
+            <h3 class="part__title">Сжатое изложение</h3>
+            <p class="part__task">задание 1</p>
+          </div>
+          <p class="part__text">Текст звучит дважды, нужно передать главное своими словами.</p>
         </li>
-        <li class="part-card">
-          <p class="part-card__task">Задания 2-12</p>
-          <h3 class="part-card__title">Тестовая часть</h3>
-          <p class="part-card__text">Орфография, пунктуация, синтаксис и анализ текста.</p>
-          <p class="part-card__points">11 баллов</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value">11</span> баллов<span class="part__track" style="--share: 30%" aria-hidden="true"><span class="part__fill"></span></span></p>
+          <div class="part__body">
+            <h3 class="part__title">Тестовая часть</h3>
+            <p class="part__task">задания 2-12</p>
+          </div>
+          <p class="part__text">Орфография, пунктуация, синтаксис и анализ текста.</p>
         </li>
-        <li class="part-card">
-          <p class="part-card__task">Задание 13</p>
-          <h3 class="part-card__title">Сочинение-рассуждение</h3>
-          <p class="part-card__text">Одна тема из трёх на выбор, два примера из прочитанного текста.</p>
-          <p class="part-card__points">7 баллов</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value">7</span> баллов<span class="part__track" style="--share: 19%" aria-hidden="true"><span class="part__fill"></span></span></p>
+          <div class="part__body">
+            <h3 class="part__title">Сочинение-рассуждение</h3>
+            <p class="part__task">задание 13</p>
+          </div>
+          <p class="part__text">Одна тема из трёх на выбор, два примера из прочитанного текста.</p>
         </li>
-        <li class="part-card">
-          <p class="part-card__task">Задания 1 и 13</p>
-          <h3 class="part-card__title">Грамотность</h3>
-          <p class="part-card__text">Орфография, пунктуация, грамматика, речь и фактическая точность.</p>
-          <p class="part-card__points">13 баллов</p>
+        <li class="part">
+          <p class="part__points"><span class="part__points-value">13</span> баллов<span class="part__track" style="--share: 35%" aria-hidden="true"><span class="part__fill"></span></span></p>
+          <div class="part__body">
+            <h3 class="part__title">Грамотность</h3>
+            <p class="part__task">задания 1 и 13</p>
+          </div>
+          <p class="part__text">Орфография, пунктуация, грамматика, речь и фактическая точность.</p>
         </li>
       </ul>
     </div>

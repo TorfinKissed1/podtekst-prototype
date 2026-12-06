@@ -17,11 +17,22 @@ document.addEventListener('click', (event) => {
 
 const reviewsFilter = document.querySelector('[data-reviews-filter]');
 const reviewsList = document.querySelector('[data-reviews]');
+const reviewsMore = document.querySelector('[data-reviews-more]');
+
+// Длинный список на телефоне свёрнут до четырёх отзывов (css/blocks.css, reviews--folded). Класс ставится
+// отсюда, поэтому без скрипта видны все. Отбор по экзамену разворачивает список: отобранных и так мало.
+if (reviewsList && reviewsMore && reviewsList.classList.contains('reviews--list')) {
+  reviewsList.classList.add('reviews--folded');
+  reviewsMore.addEventListener('click', () => {
+    reviewsList.classList.remove('reviews--folded');
+  });
+}
 
 if (reviewsFilter && reviewsList) {
   reviewsFilter.addEventListener('change', async (event) => {
     const exam = event.target.value;
     await fadeOut([reviewsList]);
+    reviewsList.classList.remove('reviews--folded');
     reviewsList.querySelectorAll('.review').forEach((review) => {
       review.hidden = exam !== 'all' && review.dataset.exam !== exam;
     });

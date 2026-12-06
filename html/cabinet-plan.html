@@ -144,7 +144,7 @@
           <button class="button button--outline plan__button" type="button" data-pay>Оплатить через ЮKassa</button>
         </article>
         <article class="plan" data-plan="Онлайн-курс ОГЭ" data-price="4 900 ₽">
-          <div class="plan__top"><h3 class="plan__name">Онлайн-курс</h3></div>
+          <div class="plan__top"><h3 class="plan__name">Онлайн-курс ОГЭ</h3></div>
           <div><p class="plan__price">4 900 ₽</p><p class="plan__period">весь курс</p></div>
           <ul class="plan__list">
             <li class="plan__item"><svg class="icon icon--s plan__item-icon" aria-hidden="true"><use href="#i-check"></use></svg>Видеоуроки по темам</li>
@@ -177,13 +177,13 @@
 </div>
 <dialog class="sheet sheet--window sheet--dialog" id="pay-done" aria-labelledby="pay-done-title">
   <div class="sheet__grabber"></div>
-  <div class="sheet__head sheet__head--bare">
+  <div class="sheet__head">
+    <p class="sheet__title" id="pay-done-title" tabindex="-1">Оплата прошла</p>
     <button class="icon-button sheet__close" type="button" data-sheet-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
   </div>
   <div class="sheet__body">
     <div class="done">
       <span class="done__mark"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-      <p class="sheet__title" id="pay-done-title" tabindex="-1">Оплата прошла</p>
       <p class="done__text"><span data-pay-what></span>, <span data-pay-sum></span>. Чек придёт на почту.</p>
     </div>
     <div class="sheet__actions">

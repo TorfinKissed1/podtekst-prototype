@@ -6,7 +6,7 @@
 html/*.html перезаписываются. Кабинет и панель управления этим скриптом не собираются.
 Куски страницы: в начале комментарии title, description, css (доп. стиль), exam (oge|ege: что выбрано в
 заявке и калькуляторе), calc-title; в тексте места {{header}}, {{orbit}}, {{formats}}, {{steps}},
-{{calc}}, {{lead}}, {{reviews:N}}, {{ege_scale}}.
+{{calc}}, {{lead}}, {{reviews:N}} (карточками) и {{reviews:N:list}} (строками), {{ege_scale}}.
 """
 import re
 from pathlib import Path
@@ -36,8 +36,9 @@ def part(name):
     return (PAGES / f"_{name}.html").read_text(encoding="utf-8").rstrip("\n")
 
 
-def reviews(count):
+def reviews(count, as_list=False):
     # Все отзывы лежат в _reviews.html, страница берёт первые count; окно переписки там же, после списка.
+    # as_list: список строками (reviews--list) вместо сетки карточек.
     kept = 0
 
     def keep(match):
@@ -47,6 +48,8 @@ def reviews(count):
     html = re.sub(r' *<li class="review".*?</li>\n', keep, part("reviews"), flags=re.S)
     if kept < count:
         raise SystemExit(f"в _reviews.html {kept} отзывов, а нужно {count}")
+    if as_list:
+        html = html.replace('<ul class="reviews"', '<ul class="reviews reviews--list"')
     return html
 
 
@@ -89,7 +92,7 @@ def build(name, sprite):
     body = re.sub(r"\{\{orbit\}\}\n(\s*<h1.*?</h1>)", heading, body, flags=re.S)
     for key, value in blocks.items():
         body = body.replace(key, value)
-    body = re.sub(r"\{\{reviews:(\d+)\}\}", lambda m: reviews(int(m[1])), body)
+    body = re.sub(r"\{\{reviews:(\d+)(:list)?\}\}", lambda m: reviews(int(m[1]), bool(m[2])), body)
 
     css = "\n".join(f'  <link rel="stylesheet" href="../css/{css_name}.css">'
                     for css_name in meta.get("css", "pages").split())

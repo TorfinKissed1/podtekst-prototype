@@ -508,10 +508,22 @@ function initCalc(root) {
   }
   window.addEventListener('resize', fitResult);
   if (dock && 'IntersectionObserver' in window) {
+    let resultNear = false;
+    let modeLow = false;
+    const updateDock = () => dock.classList.toggle('score-calc__dock--hidden', resultNear || modeLow);
+
     // Запас снизу: полоса уходит раньше, чем доедет до последней строки ввода и накроет её.
     new IntersectionObserver(([entry]) => {
-      dock.classList.toggle('score-calc__dock--hidden', entry.isIntersecting);
+      resultNear = entry.isIntersecting;
+      updateDock();
     }, { rootMargin: '0px 0px 120px 0px' }).observe(resultCard);
+
+    // Пока переключатель режима не поднялся выше полосы, ввод ещё не начат, и полоса легла бы прямо на него.
+    const mode = root.querySelector('.score-calc__mode');
+    new IntersectionObserver(([entry]) => {
+      modeLow = entry.boundingClientRect.bottom > entry.rootBounds.bottom;
+      updateDock();
+    }, { rootMargin: '0px 0px -96px 0px', threshold: [0, 1] }).observe(mode);
   }
 
   showExam();

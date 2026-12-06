@@ -331,10 +331,10 @@
   }
 }
 
-/* На телефоне карточки экзаменов листаются лентой: столбиком секция заняла бы два экрана. */
-@media (max-width: 768px) {
+/* На телефоне карточки экзаменов листаются лентой: столбиком секция заняла бы два экрана.
+   Планшет 768 px держит обе карточки рядом. */
+@media (max-width: 700px) {
   .exams {
-    gap: var(--space-m);
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     overflow-x: auto;
@@ -348,6 +348,12 @@
   .exam-card {
     flex: 0 0 86%;
     scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 768px) {
+  .exams {
+    gap: var(--space-m);
   }
 
   .exam-card__body {

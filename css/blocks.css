@@ -231,17 +231,11 @@
   gap: var(--space-m);
 }
 
+/* Экзамен обычной строкой справа от баллов: без рамки и разрядки. */
 .review__exam {
-  display: inline-flex;
   order: 1;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 14px;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  font-size: var(--fs-s);
+  font-weight: 500;
 }
 
 .review__score {
@@ -304,6 +298,55 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- reviews--list: все отзывы строками (страница отзывов) ----------
+   Не сетка карточек, а список с линиями: баллы слева, цитата посередине, автор и переписка справа.
+   На телефоне строка складывается в три этажа, отзывы после четвёртого открывает кнопка
+   «Показать ещё» (js/home.js снимает reviews--folded). */
+.reviews--list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.reviews--list .review {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: var(--space-m) var(--space-xl);
+  padding: var(--space-l) 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+}
+
+.reviews--list .review__head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.reviews--list .review__exam {
+  order: 0;
+  color: var(--color-text-muted);
+}
+
+.reviews--list .review__quote {
+  max-width: 60ch;
+}
+
+.reviews--list .review__foot {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.reviews__more {
+  display: none;
+  margin-top: var(--space-l);
+}
+
 /* ---------- chat: переписка в окне отзыва ---------- */
 .chat {
   display: flex;
@@ -364,6 +407,25 @@
   gap: var(--space-m);
 }
 
+/* Что будет на пробном занятии: строки с линиями, как список в блоке о репетиторе. */
+.lead__list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-m);
+}
+
+.lead__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--color-line);
+}
+
+.lead__item:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
 .lead__form {
   position: relative;
   flex: 1 1 60%;
@@ -386,6 +448,14 @@
 
   .reviews {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviews--list .review {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .reviews--list .review__foot {
+    grid-column: 2;
   }
 
   .lead {
@@ -455,6 +525,11 @@
     padding: var(--space-m);
   }
 
+  /* Список про пробное занятие на телефоне убран: с ним секция не помещается в экран. */
+  .lead__list {
+    display: none;
+  }
+
   .formats {
     gap: var(--space-s);
   }
@@ -489,6 +564,46 @@
   }
 
   .section__more-button {
+    display: flex;
+  }
+}
+
+/* Список отзывов на телефоне: строка в три этажа, после четвёртого отзыва кнопка «Показать ещё». */
+@media (max-width: 700px) {
+  .reviews--list .review {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    padding: var(--space-m) 0;
+  }
+
+  .reviews--list .review__head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: var(--space-m);
+  }
+
+  .reviews--list .review__exam {
+    order: 1;
+  }
+
+  .reviews--list .review__score {
+    font-size: 30px;
+  }
+
+  .reviews--list .review__quote {
+    font-size: var(--fs-s);
+  }
+
+  .reviews--list .review__foot {
+    grid-column: auto;
+  }
+
+  .reviews--folded .review:nth-child(n + 5) {
+    display: none;
+  }
+
+  .reviews--folded + .reviews__more {
     display: flex;
   }
 }

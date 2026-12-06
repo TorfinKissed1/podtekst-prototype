@@ -1,18 +1,23 @@
 /* ============ logo ============
-   Временный знак до вектора от заказчика: две строки антиквой, овал и звезда в SVG. */
+   Временный знак до вектора от заказчика: две строки антиквой, овал и звезда в SVG.
+   Все размеры считаются от кегля букв --logo-size: овал (160×46 при кегле 26) растёт и уменьшается
+   вместе с буквами и на любой ширине обводит «ПОД» одинаково. */
 .logo {
+  --logo-size: 26px;
   position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 6px 18px 0 10px;
+  /* Знак шириной с овал: звезда и края овала не выходят за него. */
+  min-width: calc(var(--logo-size) * 6.15);
+  padding-top: calc(var(--logo-size) * 0.23);
   color: var(--color-brand);
 }
 
 .logo__word {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: var(--logo-size);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: 0.01em;
@@ -21,22 +26,27 @@
 }
 
 .logo__tagline {
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 .logo__orbit {
   position: absolute;
-  top: -4px;
-  left: -6px;
-  width: calc(100% + 6px);
-  height: 46px;
+  top: calc(var(--logo-size) * -0.15);
+  left: 0;
+  width: 100%;
+  height: calc(var(--logo-size) * 1.77);
   pointer-events: none;
 }
 
 .logo--light {
   color: var(--color-text-on-dark);
+}
+
+/* В шапке кабинета знак без подписи: шапка там ниже, чем на сайте. */
+.cabinet-top__logo .logo__tagline {
+  display: none;
 }
 
 /* ============ header ============ */
@@ -102,13 +112,21 @@
   }
 }
 
-@media (max-width: 480px) {
-  .logo__word {
-    font-size: 19px;
+/* Шапка в 72 и 64 px: знак меньше, чтобы овал со звездой не упирался в верх экрана. Подпись под
+   знаком читаемым кеглем сюда не помещается, она остаётся в подвале. */
+@media (max-width: 1024px) {
+  .logo {
+    --logo-size: 22px;
   }
 
-  .logo__tagline {
-    font-size: 8px;
+  .header__logo .logo__tagline {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    --logo-size: 20px;
   }
 }
 

@@ -114,7 +114,7 @@
               <p class="avatar-edit__hint" aria-live="polite" data-avatar-hint>JPG, PNG или WebP до 5 МБ</p>
             </div>
           </div>
-          <form class="form" action="#" data-name-form>
+          <form class="form settings__form" action="#" data-name-form>
             <div class="field">
               <label class="field__label" for="profile-name">Имя и фамилия</label>
               <input class="field__input" id="profile-name" type="text" name="name" value="Маша Ковалёва" autocomplete="name" maxlength="80" required data-error-required="Введите имя">
@@ -132,9 +132,9 @@
               <span class="settings__label">Электронная почта</span>
               <span class="settings__value" data-profile-email>masha.kovaleva@mail.ru</span>
             </div>
-            <button class="button button--outline button--size_s" type="button" data-email-open>Изменить</button>
+            <button class="button button--text" type="button" data-email-open>Изменить</button>
           </div>
-          <form class="form" action="#" novalidate data-phone-form>
+          <form class="form settings__form" action="#" novalidate data-phone-form>
             <div class="field">
               <label class="field__label" for="profile-phone">Телефон для связи</label>
               <input class="field__input" id="profile-phone" type="tel" name="phone" value="79164821730" autocomplete="tel" placeholder="+7 (999) 123-45-67" data-phone-mask>
@@ -152,7 +152,7 @@
             <h2 class="panel__title" id="password-title">Пароль</h2>
             <span class="badge badge--lock" hidden data-password-unset>Не задан</span>
           </div>
-          <form class="form" action="#" data-password-form>
+          <form class="form settings__form" action="#" data-password-form>
             <div class="field" data-password-current>
               <label class="field__label" for="password-current">Текущий пароль</label>
           <div class="password">
@@ -176,7 +176,7 @@
 
         <section class="panel" aria-labelledby="exit-title">
           <h2 class="panel__title" id="exit-title">Выход</h2>
-          <div class="panel__actions">
+          <div class="panel__actions settings__actions">
             <a class="button button--outline" href="index.html"><svg class="icon icon--s" aria-hidden="true"><use href="#i-logout"></use></svg>Выйти</a>
             <button class="button button--outline" type="button" data-sheet-open="logout-all">Выйти на всех устройствах</button>
           </div>

@@ -31,19 +31,23 @@ if (heroScene && window.matchMedia('(hover: hover)').matches && !REDUCED_MOTION.
 
 // ---------- Заявка ----------
 // Кнопка «Записаться» у формата или экзамена открывает окно заявки с уже выбранным вариантом.
+// Кнопка без своего варианта возвращает выбор страницы по умолчанию: иначе «Записаться на пробное»
+// после «Записаться» в группу открыло бы заявку в группу.
 const leadModal = document.getElementById('lead-modal');
+
+function pickLeadOption(name, value) {
+  leadModal.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+    input.checked = value ? input.value === value : input.defaultChecked;
+  });
+}
 
 document.addEventListener('click', (event) => {
   const opener = event.target.closest('[data-sheet-open="lead-modal"]');
   if (!opener || !leadModal) {
     return;
   }
-  if (opener.dataset.leadFormat) {
-    leadModal.querySelector(`input[name="format"][value="${opener.dataset.leadFormat}"]`).checked = true;
-  }
-  if (opener.dataset.leadExam) {
-    leadModal.querySelector(`input[name="exam"][value="${opener.dataset.leadExam}"]`).checked = true;
-  }
+  pickLeadOption('format', opener.dataset.leadFormat);
+  pickLeadOption('exam', opener.dataset.leadExam);
 });
 
 // ---------- Появление секций ----------

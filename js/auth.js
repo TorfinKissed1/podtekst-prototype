@@ -51,7 +51,7 @@ function passwordTooShort(input) {
   if (input.value.length >= PASSWORD_MIN_LENGTH) {
     return false;
   }
-  showFormError(input, `Пароль короче ${PASSWORD_MIN_LENGTH} символов`);
+  markFormError(input, `Пароль короче ${PASSWORD_MIN_LENGTH} символов`);
   input.focus();
   return true;
 }
@@ -226,7 +226,7 @@ function attachCodeCheck(form, scope, onSuccess) {
     const code = codeValue();
     if (code.length < CODE_LENGTH) {
       event.preventDefault();
-      showFormError(cells[0], code ? 'Код состоит из 6 цифр' : 'Введите код из письма');
+      markFormError(cells[0], code ? 'Код состоит из 6 цифр' : 'Введите код из письма');
       cells.find((cell) => !cell.value).focus();
       return;
     }

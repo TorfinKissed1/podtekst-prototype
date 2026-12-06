@@ -46,16 +46,15 @@
   overflow-wrap: anywhere;
 }
 
+/* Ссылка «назад»: текстовая кнопка (button--text) приглушённого цвета. */
 .auth__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-s);
-  padding: 0;
-  font-size: var(--fs-s);
   color: var(--color-text-muted);
-  background: none;
-  border: 0;
-  transition: color var(--transition);
+}
+
+/* В колонке карточки кнопка иначе растянулась бы на всю ширину. */
+.auth__card > .auth__back,
+.email-step > .auth__back {
+  align-self: flex-start;
 }
 
 /* Второй шаг смены почты в профиле: код на новый адрес. */
@@ -74,36 +73,14 @@
   color: var(--color-text-muted);
 }
 
-.auth__link {
-  padding: 0;
-  font-weight: 500;
+.auth__resend > .button {
   color: var(--color-text);
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
-  transition: border-color var(--transition), color var(--transition);
-}
-
-.auth__link:disabled {
-  color: var(--color-text-muted);
-  border-color: transparent;
-  cursor: default;
 }
 
 .auth__note {
   font-size: var(--fs-s);
   color: var(--color-success);
   animation: cabinet-fade-in 0.25s ease-out;
-}
-
-@media (hover: hover) {
-  .auth__back:hover {
-    color: var(--color-text);
-  }
-
-  .auth__link:not(:disabled):hover {
-    border-color: currentColor;
-  }
 }
 
 @media (max-width: 480px) {
@@ -311,6 +288,12 @@
     display: none;
   }
 
+  /* На телефоне от ссылки в профиль остаётся один кружок: он того же размера, что кнопка выхода. */
+  .cabinet-top__avatar {
+    width: var(--tap);
+    height: var(--tap);
+  }
+
   .cabinet-top__exit {
     display: inline-flex;
   }
@@ -398,15 +381,11 @@
   color: var(--color-text-muted);
 }
 
+/* Текстовая кнопка (button--text): длинное название урока переносится и остаётся слева. */
 .cabinet__crumb {
-  border-bottom: 1px solid var(--color-line);
-  transition: border-color var(--transition);
-}
-
-@media (hover: hover) {
-  .cabinet__crumb:hover {
-    border-color: currentColor;
-  }
+  flex: 0 1 auto;
+  font-weight: 400;
+  text-align: left;
 }
 
 @media (max-width: 1024px) {
@@ -1264,6 +1243,11 @@
   border-color: var(--color-border-strong);
 }
 
+/* Вопрос без ответа: краснеют рамки вариантов, как рамка обычного поля. */
+.field--error .option {
+  border-color: var(--color-danger);
+}
+
 .option--right {
   color: var(--color-success);
   border-color: var(--color-success);
@@ -1370,19 +1354,6 @@
   white-space: nowrap;
 }
 
-.essay__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: 0;
-  font-size: var(--fs-s);
-  font-weight: 500;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
-  transition: border-color var(--transition);
-}
-
 .essay__chevron {
   transition: transform var(--transition);
 }
@@ -1429,12 +1400,6 @@
 .essay__author {
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
-}
-
-@media (hover: hover) {
-  .essay__toggle:hover {
-    border-color: currentColor;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1862,17 +1827,9 @@
 }
 
 .history__receipt {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-xs);
+  font-weight: 400;
   color: var(--color-text-muted);
-  transition: color var(--transition);
-}
-
-@media (hover: hover) {
-  .history__receipt:hover {
-    color: var(--color-text);
-  }
 }
 
 @media (max-width: 480px) {
@@ -1925,34 +1882,7 @@
   color: var(--color-text-muted);
 }
 
-/* ============ sheet--dialog: подтверждение ============
-   Короткое окно с вопросом и двумя кнопками: на телефоне лист снизу с ручкой (sheet--bottom из
-   sheet.css), с 769 px окно по центру. Мышью за заголовок его не тянуть: js/cabinet.js. */
-@media (min-width: 769px) {
-  .sheet--dialog {
-    width: min(480px, calc(100vw - var(--gutter) * 2));
-    max-height: calc(100dvh - var(--space-xl));
-    margin: auto;
-    border-radius: var(--radius-l);
-  }
-
-  .sheet--dialog[open] {
-    animation-name: sheet-window-in;
-  }
-
-  .sheet--dialog.sheet--closing[open] {
-    animation-name: sheet-window-out;
-  }
-
-  .sheet--dialog .sheet__grabber {
-    display: none;
-  }
-
-  .sheet--dialog .sheet__head {
-    padding-top: var(--space-l);
-  }
-}
-
+/* Текст вопроса в окне подтверждения (sheet--dialog из sheet.css). */
 .confirm-text {
   color: var(--color-text-muted);
 }

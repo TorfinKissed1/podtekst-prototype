@@ -141,7 +141,8 @@ function egeNext(primary) {
 
 function ogeNext(primary, grade) {
   if (grade === 5) {
-    return primary === CALC_EXAMS.oge.max ? 'Максимальный балл' : 'Пятёрка';
+    const need = CALC_EXAMS.oge.max - primary;
+    return need ? `До максимума ${need} ${plural(need, 'балл', 'балла', 'баллов')}` : 'Максимальный балл';
   }
   const next = OGE_GRADES.find((item) => item.grade === grade + 1);
   if (primary >= next.from) {
@@ -254,8 +255,8 @@ function initCalc(root) {
       if (group.type === 'tasks') {
         const head = box.firstElementChild;
         head.insertAdjacentHTML('afterend', '<div class="score-calc__group-bar">'
-          + `<button class="score-calc__action" type="button" data-calc-all="${groupIndex}">Все верно</button>`
-          + `<button class="score-calc__action" type="button" data-calc-none="${groupIndex}">Очистить</button>`
+          + `<button class="button button--text score-calc__action" type="button" data-calc-all="${groupIndex}">Все верно</button>`
+          + `<button class="button button--text score-calc__action" type="button" data-calc-none="${groupIndex}">Очистить</button>`
           + '</div>');
         const grid = document.createElement('div');
         grid.className = 'score-calc__tasks';
@@ -293,6 +294,9 @@ function initCalc(root) {
         }
         const locked = Boolean(group.zeroIfFirstZero) && group.zeroIfFirstZero.includes(item.code)
           && effective(groupIndex, 0) === 0;
+        // Бледность строки по классу, а не по :disabled + подпись: WebKit после снятия disabled
+        // оставляет подписям старый стиль, и К2, К3 выглядят заблокированными.
+        box.querySelectorAll('.score-calc__criterion')[itemIndex].classList.toggle('score-calc__criterion--locked', locked);
         box.querySelectorAll(`input[data-item="${itemIndex}"]`).forEach((input) => {
           input.checked = Number(input.value) === value;
           input.disabled = locked;
@@ -491,6 +495,18 @@ function initCalc(root) {
   // Полоса с итогом внизу экрана на телефоне прячется, когда сама карточка итога на виду.
   const dock = root.querySelector('[data-calc-dock]');
   const resultCard = root.querySelector('[data-calc-result]');
+
+  // Прилипшая карточка выше окна обрезана снизу, и кнопку не достать: тогда она едет вместе со страницей.
+  // Высота меняется со сменой экзамена, поэтому следим и за карточкой, и за окном.
+  function fitResult() {
+    // Отступ прилипания (top в pages.css); у static-карточки top уже не прочитать.
+    const gap = parseFloat(getComputedStyle(resultCard).getPropertyValue('--space-l')) || 0;
+    resultCard.classList.toggle('score-calc__result--free', resultCard.offsetHeight + gap * 2 > window.innerHeight);
+  }
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(fitResult).observe(resultCard);
+  }
+  window.addEventListener('resize', fitResult);
   if (dock && 'IntersectionObserver' in window) {
     // Запас снизу: полоса уходит раньше, чем доедет до последней строки ввода и накроет её.
     new IntersectionObserver(([entry]) => {

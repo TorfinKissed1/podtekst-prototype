@@ -1,6 +1,8 @@
 /* ============ form, field ============
-   Поле: подпись над рамкой, ошибка выезжает под полем (js/form-check.js ставит field--error и
-   добавляет field__error). Фокус показывает цвет рамки, без кольца. */
+   Поле: подпись над рамкой. Ошибка поля это красная рамка (field--error ставит js/form-check.js),
+   текста под полем нет; подсказка под полем, если она есть, краснеет вместе с рамкой.
+   Строка field__error под полем только для ответа, которого по рамке не понять: неверный пароль
+   и остаток попыток, блокировка, устаревший код. Фокус показывает цвет рамки, без кольца. */
 .form {
   display: flex;
   flex-direction: column;
@@ -93,6 +95,14 @@
   border-color: var(--color-danger);
 }
 
+.field__hint {
+  transition: color var(--transition);
+}
+
+.field--error .field__hint {
+  color: var(--color-danger);
+}
+
 .field__error {
   display: grid;
   grid-template-rows: 1fr;
@@ -127,8 +137,9 @@
 
 .field__check {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-s);
+  min-height: var(--tap);
   font-size: var(--fs-xs);
   line-height: 1.45;
   color: var(--color-text-muted);
@@ -176,6 +187,13 @@
 
 .segmented__option {
   position: relative;
+}
+
+/* Нажимаемое место выше таблетки на 2 px с каждой стороны: вместе выходит 44 px. */
+.segmented__option::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
 }
 
 .segmented__input {

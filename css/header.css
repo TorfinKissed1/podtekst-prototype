@@ -114,6 +114,7 @@
 
 /* ============ footer ============ */
 .footer {
+  --focus-color: var(--color-text-on-dark);
   padding-block: var(--space-2xl) var(--space-xl);
   color: var(--color-text-on-dark);
   background: var(--color-brand);
@@ -140,9 +141,7 @@
 
 .footer__heading {
   margin-bottom: var(--space-xs);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--fs-s);
   color: var(--color-sky);
 }
 
@@ -172,12 +171,41 @@
   }
 }
 
+.footer__link:active {
+  color: var(--color-sky);
+}
+
+/* На телефоне каждая ссылка подвала высотой 44 px под палец, зазоры между ними убраны. */
 @media (max-width: 768px) {
+  .footer {
+    padding-block: var(--space-xl) var(--space-l);
+  }
+
+  .footer__top {
+    gap: var(--space-l);
+  }
+
   .footer__cols {
-    gap: var(--space-xl);
+    gap: var(--space-m) var(--space-xl);
   }
 
   .footer__col {
     flex: 1 1 140px;
+    gap: 0;
+  }
+
+  .footer__heading {
+    margin-bottom: 0;
+  }
+
+  .footer__link {
+    min-height: var(--tap);
+  }
+
+  .footer__bottom {
+    align-items: center;
+    gap: 0 var(--space-m);
+    margin-top: var(--space-l);
+    padding-top: var(--space-m);
   }
 }

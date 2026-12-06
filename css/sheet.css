@@ -1,6 +1,8 @@
 /* ============ sheet (dialog) ============
-   Окно по центру (sheet--window): заявка, подтверждение; до 768 px на весь экран.
-   Лист снизу (sheet--bottom): меню на телефоне, закрывается свайпом за ручку (js/swipe.js).
+   Окно (sheet--window): заявка, переписка в отзыве, смена почты, подтверждения (узкое sheet--dialog).
+   С 769 px окно по центру, до 768 px лист снизу с ручкой.
+   Лист снизу на любой ширине (sheet--bottom): меню.
+   Лист закрывается свайпом вниз за ручку или заголовок (js/swipe.js), нажатием мимо и крестиком.
    Открытие ключевой анимацией на [open], уход классом sheet--closing (js/sheets.js):
    на iPhone переходы @starting-style у dialog не срабатывают. */
 .sheet {
@@ -10,6 +12,12 @@
   color: var(--color-text);
   background: var(--color-bg);
   border: 0;
+  /* Недотянутый свайп возвращает лист на место плавно (js/swipe.js снимает сдвиг). */
+  transition: transform 0.2s ease-out;
+}
+
+.sheet:focus {
+  outline: none;
 }
 
 .sheet::backdrop {
@@ -26,10 +34,20 @@
 
 .sheet__head {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
   padding: var(--space-l) var(--space-l) 0;
+}
+
+/* Заголовка нет (экран «Оплата прошла»): в строке один крестик справа. */
+.sheet__head--bare {
+  justify-content: flex-end;
+}
+
+.sheet__head--bare + .sheet__body {
+  padding-top: 0;
 }
 
 .sheet__title {
@@ -50,8 +68,8 @@
 }
 
 .sheet__close {
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   border-color: var(--color-border);
 }
 
@@ -61,6 +79,14 @@
   max-height: calc(100dvh - var(--space-xl));
   margin: auto;
   border-radius: var(--radius-l);
+}
+
+.sheet--dialog {
+  width: min(480px, calc(100vw - var(--gutter) * 2));
+}
+
+.sheet--window .sheet__grabber {
+  display: none;
 }
 
 .sheet--window[open] {
@@ -78,12 +104,20 @@
   padding-bottom: max(var(--space-l), env(safe-area-inset-bottom));
 }
 
+/* Лист снизу */
+.sheet--bottom {
+  width: 100vw;
+  max-height: 90dvh;
+  margin: auto 0 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+}
+
 @media (max-width: 768px) {
   .sheet--window {
     width: 100vw;
-    max-height: 100dvh;
-    height: 100dvh;
-    border-radius: 0;
+    max-height: 90dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
   }
 
   .sheet--window[open] {
@@ -93,14 +127,15 @@
   .sheet--window.sheet--closing[open] {
     animation-name: sheet-bottom-out;
   }
-}
 
-/* Лист снизу */
-.sheet--bottom {
-  width: 100vw;
-  max-height: 85dvh;
-  margin: auto 0 0;
-  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  .sheet--window .sheet__grabber {
+    display: flex;
+  }
+
+  .sheet--window .sheet__head {
+    padding-top: var(--space-s);
+    touch-action: none;
+  }
 }
 
 .sheet--bottom[open] {
@@ -115,8 +150,9 @@
 
 .sheet__grabber {
   display: flex;
+  flex: none;
   justify-content: center;
-  padding: var(--space-s) 0 0;
+  padding: 10px 0 6px;
   touch-action: none;
 }
 
@@ -129,7 +165,7 @@
 }
 
 .sheet--bottom .sheet__head {
-  padding-top: var(--space-m);
+  padding-top: var(--space-s);
   touch-action: none;
 }
 

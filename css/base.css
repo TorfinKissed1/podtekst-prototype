@@ -8,6 +8,7 @@
   --color-sky-soft: #d8dde9;
   --color-brand: #1f3a5a;
   --color-brand-hover: #2c4d75;
+  --color-brand-press: #172c45;
   --color-text: #1f3a5a;
   --color-text-muted: #5d6c80;
   --color-text-on-dark: #f8f4ef;
@@ -16,6 +17,8 @@
   --color-line: rgba(31, 58, 90, 0.16);
   --color-success: #2f6b4f;
   --color-danger: #a8322a;
+  --color-danger-hover: #8d2922;
+  --color-press-on-dark: rgba(248, 244, 239, 0.14);
   --color-overlay: rgba(19, 33, 52, 0.45);
 
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -46,6 +49,8 @@
   --gutter: 40px;
   --header-h: 96px;
   --control-h: 52px;
+  /* Наименьшее нажимаемое место под палец. */
+  --tap: 44px;
 
   --transition: 0.25s ease;
   --z-header: 50;
@@ -150,17 +155,23 @@ button {
   cursor: pointer;
 }
 
+/* На тёмном фоне кольцо светлое: блок с тёмной заливкой задаёт --focus-color. */
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--focus-color, var(--color-brand));
   outline-offset: 3px;
+}
+
+.section--dark {
+  --focus-color: var(--color-text-on-dark);
 }
 
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* Поля ввода без кольца фокуса вообще: фокус показывает цвет рамки (form.css). */
-input:focus-visible,
+/* Поля ввода без кольца фокуса вообще: фокус показывает цвет рамки (form.css).
+   Галочке, радиокнопке и ползунку кольцо с клавиатуры остаётся: курсора в них нет. */
+input:not([type="checkbox"], [type="radio"], [type="range"]):focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: none;
@@ -216,6 +227,27 @@ select:focus-visible {
   padding-block: var(--section-pad);
 }
 
+/* Низкий экран (ноутбук 1280×720, планшет лёжа 1024×768): отступы секций меньше, чтобы секция
+   помещалась в экран целиком. */
+@media (min-width: 1025px) and (max-height: 800px) {
+  .section {
+    --section-pad: 72px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) and (max-height: 800px) {
+  .section {
+    --section-pad: 48px;
+  }
+}
+
+/* Секция с формой на телефоне: отступы меньше, иначе форма не помещается в экран 360×780. */
+@media (max-width: 768px) {
+  .section--compact {
+    --section-pad: 24px;
+  }
+}
+
 .section--sky {
   background: var(--color-sky);
 }
@@ -243,6 +275,13 @@ select:focus-visible {
   font-size: var(--fs-h2);
   font-weight: 500;
   line-height: 1.1;
+  text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  .section__head {
+    margin-bottom: var(--space-l);
+  }
 }
 
 .section__lead {
@@ -255,7 +294,15 @@ select:focus-visible {
   color: var(--color-sky);
 }
 
-/* ============ Кнопки ============ */
+/* ============ Кнопки ============
+   Один набор на сайт, вход и кабинет:
+   .button             главная, залитая
+   .button--outline    второстепенная, с рамкой
+   .button--text       текстовая, подчёркнутая строка
+   .button--light, .button--ghost-light   главная и второстепенная на тёмном фоне
+   .button--danger     необратимое действие
+   Размеры: обычная (--control-h) и .button--size_s (40 px, на телефоне 44). Ширина: .button--wide.
+   Состояния у всех одни: наведение, нажатие, кольцо клавиатуры, недоступная. */
 .button {
   display: inline-flex;
   flex: none;
@@ -272,7 +319,8 @@ select:focus-visible {
   background: var(--color-brand);
   border: 1px solid var(--color-brand);
   border-radius: var(--radius-s);
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition),
+    text-decoration-color var(--transition), opacity var(--transition);
 }
 
 .button--outline {
@@ -307,8 +355,35 @@ select:focus-visible {
   width: 100%;
 }
 
+/* Текстовая: строка не становится выше, поэтому встаёт рядом с подписью и в строку текста.
+   Нажимаемое место до 44 px добирает невидимый слой ::after. */
+.button--text {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.button--text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--tap);
+  transform: translateY(-50%);
+}
+
 /* pointer-events заодно гасит ховер, иначе недоступная кнопка темнеет под мышью. */
-.button:disabled {
+.button:disabled,
+.button[aria-disabled="true"] {
   opacity: 0.4;
   pointer-events: none;
 }
@@ -338,14 +413,60 @@ select:focus-visible {
   }
 
   .button--danger:hover {
-    background: #8d2922;
-    border-color: #8d2922;
+    background: var(--color-danger-hover);
+    border-color: var(--color-danger-hover);
+  }
+
+  .button--text:hover {
+    background: none;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Нажатие: видно, пока палец или кнопка мыши на кнопке, после отпускания следа нет. */
+.button:active,
+.button--outline:active {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand-press);
+  border-color: var(--color-brand-press);
+}
+
+.button--light:active {
+  color: var(--color-brand);
+  background: var(--color-sky-soft);
+  border-color: var(--color-sky-soft);
+}
+
+.button--ghost-light:active {
+  color: var(--color-text-on-dark);
+  background: var(--color-press-on-dark);
+  border-color: var(--color-text-on-dark);
+}
+
+.button--danger:active {
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.button--text:active {
+  color: inherit;
+  background: none;
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .button--size_s {
+    min-height: var(--tap);
   }
 }
 
 @media (max-width: 480px) {
   .button {
     padding: 0 var(--space-m);
+  }
+
+  .button--text {
+    padding: 0;
   }
 }
 
@@ -377,20 +498,9 @@ select:focus-visible {
   }
 }
 
-/* Текстовая ссылка со стрелкой. */
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  font-weight: 500;
-  border-bottom: 1px solid var(--color-line);
-  transition: border-color var(--transition);
-}
-
-@media (hover: hover) {
-  .link:hover {
-    border-color: currentColor;
-  }
+.icon-button:not(:disabled):active {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand-press);
 }
 
 @media (prefers-reduced-motion: reduce) {

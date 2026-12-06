@@ -99,7 +99,7 @@ if (testForm) {
     const unanswered = questions.filter((question) => !answerOf(question));
     questions.forEach((question) => {
       if (unanswered.includes(question)) {
-        showFormError(firstControl(question), 'Ответьте на вопрос');
+        markFormError(firstControl(question), 'Ответьте на вопрос');
       } else {
         hideFormError(firstControl(question));
       }
@@ -343,16 +343,26 @@ if (consultForm) {
   });
 
   cancelDialog.querySelector('[data-cancel-confirm]').addEventListener('click', () => {
+    // Второе нажатие, пока окно уезжает, удалило бы уже удалённую запись и спрятало весь список.
+    if (cancelDialog.classList.contains('sheet--closing')) {
+      return;
+    }
     const record = recordToCancel;
-    closeSheet(cancelDialog);
-    fadeOut([record]).then(() => {
+    // Запись убираем, когда окно закрылось и вернуло фокус на её «Отменить»: иначе возврат придёт
+    // на уже удалённую кнопку и фокус потеряется. Дальше фокус к соседней записи или к заголовку.
+    cancelDialog.addEventListener('close', () => fadeOut([record]).then(() => {
+      const neighbour = record.nextElementSibling || record.previousElementSibling;
       record.remove();
-      if (!records.children.length) {
-        records.hidden = true;
-        empty.hidden = false;
-        fadeIn(empty);
+      if (neighbour) {
+        neighbour.querySelector('[data-record-cancel]').focus();
+        return;
       }
-    });
+      records.hidden = true;
+      empty.hidden = false;
+      fadeIn(empty);
+      document.getElementById('records-title').focus();
+    }), { once: true });
+    closeSheet(cancelDialog);
   });
 }
 
@@ -376,7 +386,7 @@ if (payDialog) {
     row.className = 'history__row history__row--new';
     row.innerHTML = `<span class="history__date">${now.getDate()} ${MONTHS_GEN[now.getMonth()]} ${now.getFullYear()}</span>`
       + '<span class="history__what"></span><span class="history__sum"></span>'
-      + `<a class="history__receipt" href="#">${cabinetIcon('i-download')}Чек</a>`;
+      + `<a class="button button--text history__receipt" href="#">${cabinetIcon('i-download')}Чек</a>`;
     row.querySelector('.history__what').textContent = plan.dataset.plan;
     row.querySelector('.history__sum').textContent = plan.dataset.price;
     history.prepend(row);

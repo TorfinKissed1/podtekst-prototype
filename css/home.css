@@ -56,9 +56,7 @@
 }
 
 .exam-card__grade {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--fs-s);
 }
 
 .exam-card__list {
@@ -95,6 +93,7 @@
 
 .exam-card--dark {
   --color-line: var(--line-on-dark);
+  --focus-color: var(--color-text-on-dark);
   color: var(--color-text-on-dark);
   background: var(--color-brand);
   border-color: var(--color-brand);
@@ -206,9 +205,7 @@
 }
 
 .result__exam {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--fs-s);
   color: var(--color-sky);
 }
 
@@ -277,13 +274,6 @@
   transition: opacity 0.3s ease-out 1.2s;
 }
 
-/* Низкий экран ноутбука (1280×720): секции ужимаются, чтобы каждая помещалась целиком. */
-@media (min-width: 1025px) and (max-height: 800px) {
-  .section {
-    --section-pad: 72px;
-  }
-}
-
 @media (max-width: 1240px) {
   .result {
     padding-inline: var(--space-l);
@@ -307,8 +297,14 @@
     font-size: 64px;
   }
 
+  /* Карточка столбиком: низкое фото и плотные отступы, чтобы секция влезала в экран 1024×768. */
   .exam-card__image {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 5 / 2;
+  }
+
+  .exam-card__body {
+    gap: var(--space-m);
+    padding: var(--space-l);
   }
 
   .home-formats__image {
@@ -407,5 +403,24 @@
 
   .result__track {
     margin-block: var(--space-s);
+  }
+}
+
+/* Узкий телефон (360×780): блок о репетиторе ужат, чтобы секция помещалась в экран. */
+@media (max-width: 480px) {
+  .about {
+    gap: var(--space-l);
+  }
+
+  .about__body {
+    gap: var(--space-m);
+  }
+
+  .about__item {
+    padding-block: 12px;
+  }
+
+  .about__image {
+    aspect-ratio: 16 / 9;
   }
 }

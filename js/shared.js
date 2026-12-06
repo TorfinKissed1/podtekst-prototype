@@ -4,6 +4,8 @@
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 // До этой ширины меню шапки уходит в лист снизу.
 const MOBILE_MEDIA = window.matchMedia('(max-width: 1024px)');
+// До этой ширины окно (sheet--window) выглядит листом снизу: граница та же, что в css/sheet.css.
+const SHEET_PHONE_MEDIA = window.matchMedia('(max-width: 768px)');
 const FADE_DURATION = 200;
 
 function plural(count, one, few, many) {

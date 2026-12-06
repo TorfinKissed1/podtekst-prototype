@@ -1,9 +1,10 @@
-// Закрытие листов свайпом вниз за ручку или заголовок: лист снизу (dialog.sheet--bottom) и лист
-// выпадашки на телефоне (.picker__panel). Лист едет за пальцем; отпустили дальше четверти высоты
-// листа или резко смахнули вниз, лист закрывается, иначе возвращается на место.
+// Закрытие листов свайпом вниз за ручку или заголовок: лист снизу (dialog.sheet--bottom), окно,
+// которое на телефоне стало листом (dialog.sheet--window), и лист выпадашки (.picker__panel).
+// Лист едет за пальцем; отпустили дальше четверти высоты листа или резко смахнули вниз, лист
+// закрывается, иначе возвращается на место. Окно по центру на компьютере за заголовок не тянется.
 // Без скрипта выпадашка закрывается повторным нажатием на её кнопку, нижний лист выбором пункта.
 
-const SWIPE_HANDLE_SELECTOR = '.sheet--bottom .sheet__grabber, .sheet--bottom .sheet__head, .picker__head';
+const SWIPE_HANDLE_SELECTOR = '.sheet .sheet__grabber, .sheet .sheet__head, .picker__head';
 const SWIPE_CLOSE_SHARE = 0.25;
 const SWIPE_FLICK_MIN_SHIFT = 20;
 const SWIPE_FLICK_SPEED = 0.5; // пикселей в миллисекунду
@@ -27,6 +28,9 @@ document.addEventListener('pointerdown', (event) => {
     return;
   }
   const panel = handle.closest('.picker__panel') || handle.closest('dialog.sheet');
+  if (panel.matches('.sheet--window') && !SHEET_PHONE_MEDIA.matches) {
+    return;
+  }
   swipeDrag = {
     panel,
     pointerId: event.pointerId,

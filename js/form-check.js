@@ -1,7 +1,10 @@
-// Проверка форм до отправки: вместо всплывающих подсказок браузера ошибка выезжает под полем.
+// Проверка форм до отправки вместо всплывающих подсказок браузера. Вид ошибки один на все формы:
+// - поле пустое или заполнено не так: только красная рамка (markFormError), текста под полем нет.
+//   Текст из data-error-required и data-error-format (иначе общий по типу поля) слышит экранный диктор;
+// - ответ, которого по рамке не понять (неверный пароль и сколько попыток осталось, блокировка,
+//   код устарел): красная рамка и строка под полем (showFormError).
 // Без скрипта форму проверяет сам браузер (required, type="email", pattern), сервер проверяет
-// всё заново в любом случае. Текст ошибки берётся из data-error-required и data-error-format
-// у поля, иначе общий по типу поля.
+// всё заново в любом случае.
 
 const FORM_DEFAULT_MESSAGES = {
   checkbox: 'Подтвердите согласие на обработку персональных данных',
@@ -48,6 +51,31 @@ function formProblemOf(control) {
   return null;
 }
 
+// Невидимая строка для экранного диктора, одна на форму. Она внутри формы: в открытом окне
+// всё, что снаружи, диктору недоступно.
+function announceFormError(control, message) {
+  const scope = control.form || formFieldOf(control);
+  let alert = scope.querySelector('[data-form-alert]');
+  if (!alert) {
+    alert = document.createElement('p');
+    alert.className = 'visually-hidden';
+    alert.setAttribute('role', 'alert');
+    alert.dataset.formAlert = '';
+    scope.append(alert);
+  }
+  alert.textContent = message;
+}
+
+function markFormError(control, message) {
+  const field = formFieldOf(control);
+  // Под полем могла остаться строка от прошлого ответа сервера: рамка без неё.
+  field.querySelector('.field__error')?.remove();
+  field.classList.add(formErrorClassOf(field));
+  control.setAttribute('aria-invalid', 'true');
+  control.removeAttribute('aria-describedby');
+  announceFormError(control, message);
+}
+
 function showFormError(control, message) {
   const field = formFieldOf(control);
   let error = field.querySelector('.field__error');
@@ -70,12 +98,12 @@ function showFormError(control, message) {
 function hideFormError(control) {
   const field = formFieldOf(control);
   const error = field.querySelector('.field__error');
-  if (!error) {
-    return;
-  }
   field.classList.remove(formErrorClassOf(field));
   control.removeAttribute('aria-invalid');
   control.removeAttribute('aria-describedby');
+  if (!error) {
+    return;
+  }
   // Строка ошибки уезжает вверх и убирается, чтобы не оставлять пустой отступ под полем.
   const remove = () => {
     if (!field.classList.contains(formErrorClassOf(field))) {
@@ -106,10 +134,12 @@ document.addEventListener('submit', (event) => {
     return;
   }
   let firstInvalid = null;
+  let firstMessage = '';
   formControlsOf(form).forEach((control) => {
     const message = formProblemOf(control);
     if (message) {
-      showFormError(control, message);
+      markFormError(control, message);
+      firstMessage = firstMessage || message;
       firstInvalid = firstInvalid || control;
     } else {
       hideFormError(control);
@@ -117,6 +147,8 @@ document.addEventListener('submit', (event) => {
   });
   if (firstInvalid) {
     event.preventDefault();
+    // Диктор называет ошибку того поля, куда встал курсор, а не последнего в форме.
+    announceFormError(firstInvalid, firstMessage);
     firstInvalid.focus();
   }
 });

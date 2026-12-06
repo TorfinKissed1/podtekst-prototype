@@ -2,6 +2,9 @@
 
 /* ---------- page-head: шапка страницы на голубом, с овалом и звездой из первого экрана ---------- */
 .page-head {
+  /* Кегль короткого слова (ОГЭ, ЕГЭ): от ширины экрана, но не больше четверти его высоты,
+     иначе на ноутбуке 1280×720 шапка страницы выше экрана. */
+  --word-size: clamp(120px, min(19vw, 25vh), 260px);
   position: relative;
   overflow: hidden;
   background: var(--color-sky);
@@ -30,7 +33,7 @@
 
 /* Короткое слово (ОГЭ, ЕГЭ) крупно, как название на первом экране. */
 .page-head__title--word {
-  font-size: clamp(120px, 19vw, 260px);
+  font-size: var(--word-size);
   line-height: 0.85;
   text-transform: uppercase;
 }
@@ -50,7 +53,7 @@
 
 /* Овал выше и ниже слова примерно на треть кегля: отступ, чтобы он не перечёркивал подзаголовок. */
 .page-head__heading--word {
-  padding-block: calc(clamp(120px, 19vw, 260px) * 0.3);
+  padding-block: calc(var(--word-size) * 0.3);
 }
 
 .page-head__spark {
@@ -139,9 +142,7 @@
 
 .part-card__task {
   margin-bottom: var(--space-s);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
 }
 
@@ -371,13 +372,8 @@
 }
 
 .score-calc__action {
-  padding: 0;
-  font-size: var(--fs-s);
+  font-weight: 400;
   color: var(--color-text-muted);
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
-  transition: color var(--transition), border-color var(--transition);
 }
 
 .score-calc__tasks {
@@ -512,7 +508,8 @@
   border-color: var(--color-brand);
 }
 
-.score-calc__point-input:disabled + .score-calc__point-label {
+/* Класс строки ставит js/calc.js: правило через :disabled + подпись WebKit не пересчитывает. */
+.score-calc__criterion--locked .score-calc__point-label {
   opacity: 0.4;
 }
 
@@ -527,11 +524,6 @@
 }
 
 @media (hover: hover) {
-  .score-calc__action:hover {
-    color: var(--color-text);
-    border-color: currentColor;
-  }
-
   .score-calc__task:not(.score-calc__task--full):hover,
   .score-calc__point-input:not(:checked):not(:disabled):hover + .score-calc__point-label {
     border-color: var(--color-brand);
@@ -653,9 +645,14 @@
   }
 }
 
+.stepper__button:active {
+  background: var(--color-sky);
+}
+
 /* Итог: тёмная карточка, на компьютере держится рядом с вводом при прокрутке. */
 .score-calc__result {
   --result-line: rgba(248, 244, 239, 0.18);
+  --focus-color: var(--color-text-on-dark);
   position: sticky;
   top: var(--space-l);
   display: flex;
@@ -786,6 +783,27 @@
   display: none;
 }
 
+/* Низкий ноутбук: карточка плотнее, чтобы прилипшей влезать в окно вместе с кнопкой. */
+@media (min-width: 1025px) and (max-height: 860px) {
+  .score-calc__result {
+    gap: var(--space-s);
+    padding: var(--space-l) var(--space-xl);
+  }
+
+  .score-calc__value {
+    font-size: 88px;
+  }
+
+  .score-calc__threshold {
+    padding-block: 6px;
+  }
+}
+
+/* Ставит js/calc.js, когда карточка всё равно выше окна: прилипшая она обрезала бы итог снизу. */
+.score-calc__result--free {
+  position: static;
+}
+
 @media (max-width: 1024px) {
   .score-calc__body {
     flex-direction: column;
@@ -842,13 +860,8 @@
   }
 
   .score-calc__dock-link {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
     gap: var(--space-xs);
     margin-left: auto;
-    font-size: var(--fs-s);
-    font-weight: 500;
   }
 }
 
@@ -987,12 +1000,25 @@
     line-height: 1.3;
   }
 
-  /* Карточка части короче: баллы в одной строке с номером задания. */
+  /* На телефоне части экзамена идут строками с линией сверху, а не карточками: четыре части
+     помещаются в экран. Баллы в одной строке с номером задания. */
+  .parts {
+    gap: 0;
+  }
+
   .part-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-xs) var(--space-m);
-    padding: var(--space-m) var(--space-l);
+    gap: 2px var(--space-m);
+    padding: 12px 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+
+  .part-card:last-child {
+    border-bottom: 1px solid var(--color-line);
   }
 
   .part-card__task {

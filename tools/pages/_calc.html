@@ -21,7 +21,7 @@
             <div class="score-calc__sum-row">
               <label class="score-calc__sum-label" for="calc-primary">Первичный балл <span class="score-calc__sum-max" data-calc-max>из 50</span></label>
               <div class="stepper">
-                <button class="stepper__button" type="button" data-calc-step="-1" aria-label="Меньше на балл"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <button class="stepper__button" type="button" data-calc-step="-1" aria-label="Меньше на балл"><svg class="icon icon--s" aria-hidden="true"><use href="#i-minus"></use></svg></button>
                 <input class="stepper__input" id="calc-primary" type="number" min="0" max="50" value="50" inputmode="numeric" data-calc-number>
                 <button class="stepper__button" type="button" data-calc-step="1" aria-label="Больше на балл"><svg class="icon icon--s" aria-hidden="true"><use href="#i-plus"></use></svg></button>
               </div>
@@ -30,7 +30,7 @@
             <div class="score-calc__sum-row" data-calc-literacy-row hidden>
               <label class="score-calc__sum-label" for="calc-literacy">Из них за грамотность <span class="score-calc__sum-max">ГК1-ГК4, из 12</span></label>
               <div class="stepper">
-                <button class="stepper__button" type="button" data-calc-step="-1" data-calc-target="literacy" aria-label="Меньше на балл"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <button class="stepper__button" type="button" data-calc-step="-1" data-calc-target="literacy" aria-label="Меньше на балл"><svg class="icon icon--s" aria-hidden="true"><use href="#i-minus"></use></svg></button>
                 <input class="stepper__input" id="calc-literacy" type="number" min="0" max="12" value="12" inputmode="numeric" data-calc-literacy>
                 <button class="stepper__button" type="button" data-calc-step="1" data-calc-target="literacy" aria-label="Больше на балл"><svg class="icon icon--s" aria-hidden="true"><use href="#i-plus"></use></svg></button>
               </div>
@@ -41,7 +41,7 @@
             <div class="score-calc__dock-bar">
               <span class="score-calc__dock-value" data-calc-dock-value>100</span>
               <span class="score-calc__dock-label" data-calc-dock-label>из 100 · первичный 50</span>
-              <a class="score-calc__dock-link" href="#calc-result" tabindex="-1">Итог<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="button button--text score-calc__dock-link" href="#calc-result" tabindex="-1">Итог<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
             </div>
           </div>
         </div>

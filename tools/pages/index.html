@@ -1,6 +1,6 @@
 <!-- title: Под текст: школа русского языка, подготовка к ОГЭ и ЕГЭ -->
 <!-- description: Подготовка к ОГЭ и ЕГЭ по русскому языку: индивидуальные занятия, группы, онлайн-курс и подписка на платформу. -->
-<!-- css: hero -->
+<!-- css: hero home -->
 <section class="hero" data-first-screen>
 {{header}}
   <div class="container hero__stage">
@@ -30,58 +30,72 @@
 </section>
 
 <main>
-  <section class="section" id="formaty">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Форматы занятий</h2>
-        <a class="section__more" href="ceny.html">Все цены и подписки<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      </div>
-{{formats}}
-      <a class="button button--outline button--wide section__more-button" href="ceny.html">Все цены и подписки</a>
-    </div>
-  </section>
-
-  <section class="section section--soft" id="exams">
+  <section class="section" id="exams">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">ОГЭ и ЕГЭ</h2>
       </div>
       <div class="exams">
         <article class="exam-card">
-          <div class="exam-card__head">
-            <h3 class="exam-card__title">ОГЭ</h3>
-            <p class="exam-card__grade">9 класс</p>
+          <div class="exam-card__body">
+            <div class="exam-card__head">
+              <p class="exam-card__grade">9 класс</p>
+              <h3 class="exam-card__title">ОГЭ</h3>
+            </div>
+            <ul class="exam-card__list">
+              <li class="exam-card__item">Сжатое изложение</li>
+              <li class="exam-card__item">Тестовая часть</li>
+              <li class="exam-card__item">Сочинение-рассуждение</li>
+              <li class="exam-card__item">Итоговое собеседование</li>
+            </ul>
+            <div class="exam-card__actions">
+              <a class="button exam-card__button" href="#lead-modal" data-sheet-open="lead-modal" data-lead-exam="ОГЭ">Записаться</a>
+              <a class="button button--outline exam-card__button" href="oge.html" aria-label="Об экзамене ОГЭ">Об экзамене</a>
+            </div>
           </div>
-          <ul class="exam-card__list">
-            <li class="exam-card__item">Сжатое изложение</li>
-            <li class="exam-card__item">Тестовая часть</li>
-            <li class="exam-card__item">Сочинение-рассуждение</li>
-            <li class="exam-card__item">Итоговое собеседование</li>
-          </ul>
-          <a class="button button--outline exam-card__button" href="oge.html">Подробнее об ОГЭ</a>
+          <img class="exam-card__image" src="../img/oge.webp" width="900" height="900" alt="Тетрадь с диктантом, карандаш и книга" loading="lazy">
         </article>
         <article class="exam-card exam-card--dark">
-          <div class="exam-card__head">
-            <h3 class="exam-card__title">ЕГЭ</h3>
-            <p class="exam-card__grade">10-11 класс</p>
+          <div class="exam-card__body">
+            <div class="exam-card__head">
+              <p class="exam-card__grade">10-11 класс</p>
+              <h3 class="exam-card__title">ЕГЭ</h3>
+            </div>
+            <ul class="exam-card__list">
+              <li class="exam-card__item">Тестовая часть</li>
+              <li class="exam-card__item">Сочинение по тексту</li>
+              <li class="exam-card__item">Критерии оценки сочинения</li>
+              <li class="exam-card__item">Итоговое сочинение</li>
+            </ul>
+            <div class="exam-card__actions">
+              <a class="button button--light exam-card__button" href="#lead-modal" data-sheet-open="lead-modal" data-lead-exam="ЕГЭ">Записаться</a>
+              <a class="button button--ghost-light exam-card__button" href="ege.html" aria-label="Об экзамене ЕГЭ">Об экзамене</a>
+            </div>
           </div>
-          <ul class="exam-card__list">
-            <li class="exam-card__item">Тестовая часть</li>
-            <li class="exam-card__item">Сочинение по тексту</li>
-            <li class="exam-card__item">Критерии оценки сочинения</li>
-            <li class="exam-card__item">Итоговое сочинение</li>
-          </ul>
-          <a class="button button--light exam-card__button" href="ege.html">Подробнее о ЕГЭ</a>
+          <img class="exam-card__image" src="../img/ege.webp" width="900" height="900" alt="Листы с сочинением, перьевая ручка и очки" loading="lazy">
         </article>
       </div>
     </div>
   </section>
 
+  <section class="section section--soft" id="formaty">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Форматы занятий</h2>
+        <a class="section__more" href="ceny.html">Все цены и подписки<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+      <div class="home-formats">
+        <img class="home-formats__image" src="../img/lesson.webp" width="1280" height="853" alt="Стол для занятия: ноутбук, тетрадь, чай" loading="lazy">
+        <div class="home-formats__list">
+{{formats}}
+        </div>
+      </div>
+      <a class="button button--outline button--wide section__more-button" href="ceny.html">Все цены и подписки</a>
+    </div>
+  </section>
+
   <section class="section section--sky" id="o-sebe">
     <div class="container about">
-      <figure class="about__photo">
-        <img class="about__image" src="../img/desk.webp" width="1024" height="760" alt="Рабочий стол репетитора: книги, карточки, чай" loading="lazy">
-      </figure>
       <div class="about__body">
         <h2 class="section__title">Олеся Алексеевна</h2>
         <p class="about__lead">Репетитор по русскому языку. Готовлю к ОГЭ и ЕГЭ учеников 9-11 классов.</p>
@@ -92,50 +106,60 @@
         </ul>
         <a class="button about__button" href="#lead-modal" data-sheet-open="lead-modal">Записаться на пробное</a>
       </div>
+      <figure class="about__photo">
+        <img class="about__image" src="../img/desk.webp" width="1024" height="760" alt="Рабочий стол репетитора: книги, карточки, чай" loading="lazy">
+        <figcaption class="about__note">Правило запоминается, когда понятно, откуда оно взялось.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="rezultaty">
+  <section class="section section--dark" id="rezultaty">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">Результаты учеников</h2>
       </div>
       <ul class="results">
-        <li class="result-card">
-          <p class="result-card__score">94</p>
-          <p class="result-card__exam">балла ЕГЭ</p>
-          <p class="result-card__from">Начинали с 61</p>
-          <p class="result-card__name">Аня, 2026</p>
+        <li class="result">
+          <p class="result__exam">ЕГЭ 2026</p>
+          <p class="result__score">94 <span class="result__unit">балла</span></p>
+          <span class="result__track" style="--from: 61%; --to: 94%" aria-hidden="true"><span class="result__fill"></span><span class="result__dot"></span></span>
+          <p class="result__from">Начинали с 61</p>
+          <p class="result__name">Аня, 11 класс</p>
         </li>
-        <li class="result-card">
-          <p class="result-card__score">5</p>
-          <p class="result-card__exam">по ОГЭ</p>
-          <p class="result-card__from">Начинали с тройки</p>
-          <p class="result-card__name">Дима, 2026</p>
+        <li class="result">
+          <p class="result__exam">ОГЭ 2026</p>
+          <p class="result__score">5 <span class="result__unit">оценка</span></p>
+          <span class="result__track" style="--from: 33%; --to: 100%" aria-hidden="true"><span class="result__fill"></span><span class="result__dot"></span></span>
+          <p class="result__from">Начинали с тройки</p>
+          <p class="result__name">Дима, 9 класс</p>
         </li>
-        <li class="result-card">
-          <p class="result-card__score">87</p>
-          <p class="result-card__exam">баллов ЕГЭ</p>
-          <p class="result-card__from">Начинали с 52</p>
-          <p class="result-card__name">Соня, 2026</p>
+        <li class="result">
+          <p class="result__exam">ЕГЭ 2026</p>
+          <p class="result__score">87 <span class="result__unit">баллов</span></p>
+          <span class="result__track" style="--from: 52%; --to: 87%" aria-hidden="true"><span class="result__fill"></span><span class="result__dot"></span></span>
+          <p class="result__from">Начинали с 52</p>
+          <p class="result__name">Соня, 11 класс</p>
         </li>
-        <li class="result-card">
-          <p class="result-card__score">5</p>
-          <p class="result-card__exam">по ОГЭ</p>
-          <p class="result-card__from">31 балл из 33</p>
-          <p class="result-card__name">Артём, 2025</p>
+        <li class="result">
+          <p class="result__exam">ОГЭ 2025</p>
+          <p class="result__score">5 <span class="result__unit">оценка</span></p>
+          <span class="result__track" style="--from: 66%; --to: 100%" aria-hidden="true"><span class="result__fill"></span><span class="result__dot"></span></span>
+          <p class="result__from">31 балл из 33</p>
+          <p class="result__name">Артём, 9 класс</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="section section--soft" id="otzyvy">
+  <section class="section" id="otzyvy">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">Отзывы</h2>
         <a class="section__more" href="otzyvy.html">Все отзывы<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
-{{reviews:4}}
+      <div class="review-strip">
+{{reviews:3}}
+      </div>
       <a class="button button--outline button--wide section__more-button" href="otzyvy.html">Все отзывы</a>
     </div>
   </section>

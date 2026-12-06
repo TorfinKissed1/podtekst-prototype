@@ -120,9 +120,10 @@
 }
 
 /* ---------- parts: из чего состоит экзамен ---------- */
+/* ОГЭ из четырёх частей, ЕГЭ из трёх: обе встают в один ряд. */
 .parts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-l);
 }
 
@@ -152,6 +153,14 @@
 
 .part-card__text {
   color: var(--color-text-muted);
+}
+
+.part-card__points {
+  margin-top: auto;
+  padding-top: var(--space-m);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  border-top: 1px solid var(--color-line);
 }
 
 /* ---------- steps: как готовимся ---------- */
@@ -218,6 +227,7 @@
 
 .scale__cell {
   display: flex;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-s);
@@ -234,6 +244,22 @@
 
 .scale__score {
   font-weight: 600;
+}
+
+/* Текущий первичный балл из калькулятора выше. */
+.scale__cell--current {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.scale__cell--current .scale__primary {
+  color: var(--color-sky);
+}
+
+.scale__source {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
 }
 
 .scale__grades {
@@ -257,7 +283,627 @@
 }
 
 .scale__grade-range {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.scale__grade-note {
+  font-size: var(--fs-xs);
   color: var(--color-text-muted);
+}
+
+/* ---------- score-calc: калькулятор баллов ----------
+   Слева ввод по заданиям и критериям (или суммой), справа итог. Группы рисует js/calc.js из данных экзамена.
+   До 1024 px итог уходит под ввод, а пока листаешь задания, внизу экрана держится полоса с баллом. */
+.score-calc__head {
+  align-items: center;
+}
+
+.score-calc__exam {
+  flex: 0 1 320px;
+}
+
+.score-calc__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.score-calc__inputs {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+}
+
+.score-calc__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.score-calc__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.score-calc__group + .score-calc__group {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-line);
+}
+
+.score-calc__group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-m);
+}
+
+.score-calc__group-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.score-calc__group-note {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+.score-calc__group-count {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.score-calc__group-bar {
+  display: flex;
+  gap: var(--space-l);
+}
+
+.score-calc__action {
+  padding: 0;
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.score-calc__tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+}
+
+/* Задание: залито, если решено целиком; голубое, если из двух баллов один. Точки показывают вес задания. */
+.score-calc__task {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: var(--space-s) 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.score-calc__task-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.score-calc__task-dot {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.25;
+  transition: opacity var(--transition);
+}
+
+.score-calc__task--full {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.score-calc__task--part {
+  background: var(--color-sky-soft);
+  border-color: var(--color-brand);
+}
+
+.score-calc__task--full .score-calc__task-dot,
+.score-calc__task--part .score-calc__task-dot:first-child {
+  opacity: 1;
+}
+
+.score-calc__criteria {
+  display: flex;
+  flex-direction: column;
+}
+
+.score-calc__criterion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.score-calc__criterion:last-child {
+  border-bottom: 0;
+}
+
+.score-calc__criterion-name {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--space-s);
+  min-width: 0;
+}
+
+.score-calc__criterion-code {
+  flex: none;
+  min-width: 40px;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Четыре места под баллы 0-3 в каждой строке: нули критериев стоят одним столбиком. */
+.score-calc__points {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, var(--point-size, 44px));
+  gap: var(--space-xs);
+}
+
+.score-calc__point {
+  position: relative;
+}
+
+.score-calc__point-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.score-calc__point-input:disabled {
+  cursor: default;
+}
+
+.score-calc__point-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--point-size, 44px);
+  height: 44px;
+  font-weight: 500;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), opacity var(--transition);
+}
+
+.score-calc__point-input:checked + .score-calc__point-label {
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.score-calc__point-input:disabled + .score-calc__point-label {
+  opacity: 0.4;
+}
+
+.score-calc__point-input:focus-visible + .score-calc__point-label {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.score-calc__note {
+  font-size: var(--fs-s);
+  color: var(--color-danger);
+}
+
+@media (hover: hover) {
+  .score-calc__action:hover {
+    color: var(--color-text);
+    border-color: currentColor;
+  }
+
+  .score-calc__task:not(.score-calc__task--full):hover,
+  .score-calc__point-input:not(:checked):not(:disabled):hover + .score-calc__point-label {
+    border-color: var(--color-brand);
+  }
+
+  .score-calc__task--full:hover {
+    background: var(--color-brand-hover);
+  }
+}
+
+/* Ввод суммой: шаг на балл кнопками, ползунок для быстрой прикидки. */
+.score-calc__sum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.score-calc__sum-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.score-calc__sum-label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+}
+
+.score-calc__sum-max {
+  font-size: var(--fs-s);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.score-calc__range {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.score-calc__range::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-border) var(--fill, 0%));
+  border-radius: var(--radius-pill);
+}
+
+.score-calc__range::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-border) var(--fill, 0%));
+  border-radius: var(--radius-pill);
+}
+
+.score-calc__range::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  background: var(--color-brand);
+  border: 4px solid var(--color-bg-card);
+  border-radius: 50%;
+  appearance: none;
+}
+
+.score-calc__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-brand);
+  border: 4px solid var(--color-bg-card);
+  border-radius: 50%;
+}
+
+.stepper {
+  display: flex;
+  align-items: stretch;
+  height: var(--control-h);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+}
+
+.stepper__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  padding: 0;
+  color: var(--color-brand);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-s);
+  transition: background-color var(--transition);
+}
+
+.stepper__input {
+  width: 56px;
+  padding: 0;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  appearance: textfield;
+}
+
+.stepper__input::-webkit-inner-spin-button,
+.stepper__input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+@media (hover: hover) {
+  .stepper__button:hover {
+    background: var(--color-sky-soft);
+  }
+}
+
+/* Итог: тёмная карточка, на компьютере держится рядом с вводом при прокрутке. */
+.score-calc__result {
+  --result-line: rgba(248, 244, 239, 0.18);
+  position: sticky;
+  top: var(--space-l);
+  display: flex;
+  flex: 0 0 400px;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-xl);
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-radius: var(--radius-l);
+}
+
+.score-calc__result-label,
+.score-calc__primary {
+  font-size: var(--fs-s);
+  color: var(--color-sky);
+}
+
+.score-calc__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+  font-family: var(--font-serif);
+  font-size: 112px;
+  line-height: 0.9;
+}
+
+.score-calc__unit {
+  font-family: var(--font-main);
+  font-size: var(--fs-s);
+  color: var(--color-sky);
+}
+
+.score-calc__bar {
+  position: relative;
+  height: 8px;
+  margin-block: var(--space-s);
+  background: var(--result-line);
+  border-radius: var(--radius-pill);
+}
+
+.score-calc__bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill, 0%);
+  background: var(--color-text-on-dark);
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+
+.score-calc__ticks {
+  position: absolute;
+  inset: -5px 0;
+}
+
+.score-calc__tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 2px;
+  background: var(--color-sky);
+}
+
+.score-calc__thresholds {
+  display: flex;
+  flex-direction: column;
+}
+
+.score-calc__threshold {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding-block: 10px;
+  color: var(--color-sky);
+  border-bottom: 1px solid var(--result-line);
+  transition: color var(--transition);
+}
+
+.score-calc__threshold-icon {
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.score-calc__threshold-name {
+  flex: 1 1 auto;
+}
+
+.score-calc__threshold-from {
+  font-size: var(--fs-s);
+  white-space: nowrap;
+}
+
+.score-calc__threshold--ok {
+  color: var(--color-text-on-dark);
+}
+
+.score-calc__threshold--ok .score-calc__threshold-icon {
+  opacity: 1;
+}
+
+.score-calc__next {
+  font-weight: 500;
+}
+
+.score-calc__parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--fs-s);
+}
+
+.score-calc__part {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.score-calc__part-name {
+  color: var(--color-sky);
+}
+
+.score-calc__lead {
+  margin-top: var(--space-s);
+}
+
+.score-calc__dock {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .score-calc__body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .score-calc__result {
+    position: static;
+    flex-basis: auto;
+  }
+
+  /* Липкая обёртка нулевой высоты: полоса висит над ней и не оставляет пустого места под вводом. */
+  .score-calc__dock {
+    position: sticky;
+    bottom: max(var(--space-s), env(safe-area-inset-bottom));
+    z-index: 2;
+    display: block;
+    height: 0;
+    margin-top: calc(var(--space-l) * -1);
+  }
+
+  .score-calc__dock-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    color: var(--color-text-on-dark);
+    background: var(--color-brand);
+    border-radius: var(--radius-m);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .score-calc__dock--hidden .score-calc__dock-bar {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+
+  .score-calc__dock-value {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .score-calc__dock-label {
+    min-width: 0;
+    font-size: var(--fs-xs);
+    line-height: 1.3;
+    color: var(--color-sky);
+  }
+
+  .score-calc__dock-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-left: auto;
+    font-size: var(--fs-s);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 768px) {
+  .score-calc__exam {
+    flex-basis: 100%;
+  }
+
+  .score-calc__inputs {
+    gap: var(--space-l);
+    padding: var(--space-m);
+  }
+
+  .score-calc__groups {
+    gap: var(--space-l);
+  }
+
+  .score-calc__group + .score-calc__group {
+    padding-top: var(--space-l);
+  }
+
+  .score-calc__tasks {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+
+  .score-calc__task {
+    min-height: 52px;
+  }
+
+  /* Шифр критерия над названием: так строка с баллами влезает в 360 px. */
+  .score-calc__criterion-name {
+    flex-direction: column;
+    gap: 0;
+    font-size: var(--fs-s);
+    line-height: 1.3;
+  }
+
+  .score-calc__criterion-code {
+    min-width: 0;
+    font-size: var(--fs-xs);
+  }
+
+  .score-calc__result {
+    padding: var(--space-l);
+  }
+
+  .score-calc__value {
+    font-size: 88px;
+  }
+}
+
+@media (max-width: 400px) {
+  .score-calc__points {
+    --point-size: 40px;
+  }
 }
 
 /* ---------- policy: политика обработки данных ---------- */
@@ -297,10 +943,6 @@
 }
 
 @media (max-width: 1024px) {
-  .parts {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -320,8 +962,13 @@
     padding-top: var(--space-l);
   }
 
+  /* Три факта в одну строку равными колонками, без переноса третьего вниз. */
   .page-head__facts {
-    gap: var(--space-l);
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--space-s);
+    width: 100%;
   }
 
   .page-head__spark {
@@ -330,24 +977,63 @@
     width: 22px;
   }
 
-  .page-head__fact {
-    flex: 1 1 140px;
-  }
-
   .page-head__fact-value {
-    font-size: 26px;
+    font-size: 22px;
+    white-space: nowrap;
   }
 
+  .page-head__fact-label {
+    font-size: var(--fs-xs);
+    line-height: 1.3;
+  }
+
+  /* Карточка части короче: баллы в одной строке с номером задания. */
   .part-card {
-    padding: var(--space-l);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-xs) var(--space-m);
+    padding: var(--space-m) var(--space-l);
   }
 
+  .part-card__task {
+    margin-bottom: 0;
+  }
+
+  .part-card__points {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
+    padding-top: 0;
+    font-size: var(--fs-l);
+    border-top: 0;
+  }
+
+  .part-card__title,
+  .part-card__text {
+    grid-column: 1 / -1;
+  }
+
+  .part-card__text {
+    font-size: var(--fs-s);
+  }
+
+  /* Шаги списком: цифра слева от заголовка, чтобы четыре шага влезали в экран. */
   .steps {
-    gap: var(--space-l);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-m);
+    padding-top: var(--space-m);
   }
 
   .step__num {
-    font-size: 44px;
+    grid-row: span 2;
+    margin-bottom: 0;
+    font-size: 36px;
   }
 
   .scale__table {
@@ -359,10 +1045,6 @@
   /* Длинное слово («Персональные», «Калькулятор») при 52 px не влезает в 360 px. */
   .page-head__title:not(.page-head__title--word) {
     font-size: 11vw;
-  }
-
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

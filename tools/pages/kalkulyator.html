@@ -1,37 +1,38 @@
 <!-- title: Калькулятор баллов ОГЭ и ЕГЭ по русскому: Под текст -->
-<!-- description: Перевод первичных баллов ОГЭ и ЕГЭ по русскому языку в тестовые баллы и оценку. -->
-<!-- calc-title: Ваш результат -->
+<!-- description: Калькулятор баллов ОГЭ и ЕГЭ по русскому языку 2026: по заданиям и критериям сочинения или суммой. Тестовый балл, оценка, пороги для аттестата и вуза. -->
+<!-- calc-title: Посчитать баллы -->
 <section class="page-head">
 {{header}}
   <div class="container page-head__body">
 {{orbit}}
     <h1 class="page-head__title">Калькулятор баллов</h1>
-    <p class="page-head__lead">Первичные баллы ОГЭ и ЕГЭ по русскому в оценку и тестовые баллы.</p>
+    <p class="page-head__lead">ОГЭ и ЕГЭ по русскому, шкала 2026 года.</p>
   </div>
 </section>
 
 <main>
 {{calc}}
 
-  <section class="section" id="shkala">
+  <section class="section section--soft" id="shkala">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">Шкала перевода</h2>
-        <p class="section__lead">По шкале 2026 года.</p>
       </div>
       <div class="scales">
         <div class="scale">
           <h3 class="scale__title">ЕГЭ: первичный и тестовый балл</h3>
 {{ege_scale}}
+          <p class="scale__source">Аттестат от 24 баллов, поступление в вуз от 36, в вузы Минобрнауки от 40.</p>
         </div>
         <div class="scale scale--narrow">
           <h3 class="scale__title">ОГЭ: оценка</h3>
           <ul class="scale__grades">
-            <li class="scale__grade"><span class="scale__grade-mark">5</span><span class="scale__grade-range">29-33 балла</span></li>
-            <li class="scale__grade"><span class="scale__grade-mark">4</span><span class="scale__grade-range">23-28 баллов</span></li>
-            <li class="scale__grade"><span class="scale__grade-mark">3</span><span class="scale__grade-range">15-22 балла</span></li>
+            <li class="scale__grade"><span class="scale__grade-mark">5</span><span class="scale__grade-range">33-37 баллов<span class="scale__grade-note">из них от 9 за грамотность</span></span></li>
+            <li class="scale__grade"><span class="scale__grade-mark">4</span><span class="scale__grade-range">26-32 балла<span class="scale__grade-note">из них от 6 за грамотность</span></span></li>
+            <li class="scale__grade"><span class="scale__grade-mark">3</span><span class="scale__grade-range">15-25 баллов</span></li>
             <li class="scale__grade"><span class="scale__grade-mark">2</span><span class="scale__grade-range">0-14 баллов</span></li>
           </ul>
+          <p class="scale__source">Профильный класс от 28 баллов.</p>
         </div>
       </div>
     </div>

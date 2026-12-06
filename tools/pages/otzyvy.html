@@ -1,18 +1,23 @@
 <!-- title: Отзывы учеников и родителей: Под текст -->
-<!-- description: Отзывы учеников и родителей о подготовке к ОГЭ и ЕГЭ по русскому языку. -->
+<!-- description: Отзывы учеников и родителей о подготовке к ОГЭ и ЕГЭ по русскому языку: баллы до и после занятий. -->
 <section class="page-head">
 {{header}}
   <div class="container page-head__body">
 {{orbit}}
     <h1 class="page-head__title">Отзывы</h1>
-    <p class="page-head__lead">Скриншоты сообщений учеников и родителей.</p>
+    <p class="page-head__lead">Сообщения учеников и родителей после экзамена.</p>
   </div>
 </section>
 
 <main>
   <section class="section" id="otzyvy">
     <div class="container">
-{{reviews:8}}
+      <div class="segmented reviews-filter" role="radiogroup" aria-label="Экзамен" data-reviews-filter>
+        <label class="segmented__option"><input class="segmented__input" type="radio" name="reviews-exam" value="all" checked><span class="segmented__label">Все</span></label>
+        <label class="segmented__option"><input class="segmented__input" type="radio" name="reviews-exam" value="oge"><span class="segmented__label">ОГЭ</span></label>
+        <label class="segmented__option"><input class="segmented__input" type="radio" name="reviews-exam" value="ege"><span class="segmented__label">ЕГЭ</span></label>
+      </div>
+{{reviews:9}}
     </div>
   </section>
 

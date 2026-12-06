@@ -16,22 +16,20 @@
             <input class="field__input" id="lead-phone" type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 123-45-67" required data-phone-mask>
           </div>
         </div>
-        <div class="form__row">
-          <div class="field">
-            <span class="field__label">Экзамен</span>
-            <div class="segmented" role="radiogroup" aria-label="Экзамен">
-              <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ОГЭ"{{oge_checked}}><span class="segmented__label">ОГЭ</span></label>
-              <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ЕГЭ"{{ege_checked}}><span class="segmented__label">ЕГЭ</span></label>
-            </div>
+        <div class="field">
+          <span class="field__label" id="lead-exam-label">Экзамен</span>
+          <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="lead-exam-label">
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ОГЭ"{{oge_checked}}><span class="segmented__label">ОГЭ</span></label>
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ЕГЭ"{{ege_checked}}><span class="segmented__label">ЕГЭ</span></label>
           </div>
-          <div class="field">
-            <label class="field__label" for="lead-format">Формат</label>
-            <select class="field__input field__input--select" id="lead-format" name="format">
-              <option>Индивидуально</option>
-              <option>В группе</option>
-              <option>Онлайн-курс</option>
-              <option>Консультация</option>
-            </select>
+        </div>
+        <div class="field">
+          <span class="field__label" id="lead-format-label">Формат</span>
+          <div class="segmented segmented--fill segmented--grid" role="radiogroup" aria-labelledby="lead-format-label">
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="Индивидуально" checked><span class="segmented__label">Индивидуально</span></label>
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="В группе"><span class="segmented__label">В группе</span></label>
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="Онлайн-курс"><span class="segmented__label">Онлайн-курс</span></label>
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="Консультация"><span class="segmented__label">Консультация</span></label>
           </div>
         </div>
         <div class="form__actions">

@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="../css/base.css?v=e8eddbd9">
-  <link rel="stylesheet" href="../css/header.css?v=fdc65ed8">
-  <link rel="stylesheet" href="../css/pages.css?v=da43110a">
-  <link rel="stylesheet" href="../css/blocks.css?v=35601ebf">
-  <link rel="stylesheet" href="../css/form.css?v=73c29470">
-  <link rel="stylesheet" href="../css/sheet.css?v=57af2fde">
-  <link rel="stylesheet" href="../css/proto-nav.css?v=3a248c55">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/blocks.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/sheet.css">
+  <link rel="stylesheet" href="../css/proto-nav.css">
 </head>
 <body>
 <!-- sprite:start -->
@@ -37,7 +37,8 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 11l5 5l5 -5 M12 4l0 12"></path></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6 M11 13l9 -9 M15 4h5v5"></path></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"></path></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 9l1 0 M9 13l6 0 M9 17l6 0"></path></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828 M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87 M3 3l18 18"></path></symbol>
+  <symbol id="i-file"viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4 M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2 M9 9l1 0 M9 13l6 0 M9 17l6 0"></path></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6l8 0M16 6l4 0M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12l2 0M10 12l10 0M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18l11 0M19 18l1 0"></path></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"></path></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"></path></symbol>
@@ -243,20 +244,20 @@
         <input class="field__input" id="modal-phone" type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 123-45-67" required data-phone-mask>
       </div>
       <div class="field">
-        <span class="field__label">Экзамен</span>
-        <div class="segmented" role="radiogroup" aria-label="Экзамен">
+        <span class="field__label" id="modal-exam-label">Экзамен</span>
+        <div class="segmented segmented--fill" role="radiogroup" aria-labelledby="modal-exam-label">
           <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ОГЭ"><span class="segmented__label">ОГЭ</span></label>
           <label class="segmented__option"><input class="segmented__input" type="radio" name="exam" value="ЕГЭ" checked><span class="segmented__label">ЕГЭ</span></label>
         </div>
       </div>
       <div class="field">
-        <label class="field__label" for="modal-format">Формат</label>
-        <select class="field__input field__input--select" id="modal-format" name="format">
-          <option>Индивидуально</option>
-          <option>В группе</option>
-          <option>Онлайн-курс</option>
-          <option>Консультация</option>
-        </select>
+        <span class="field__label" id="modal-format-label">Формат</span>
+        <div class="segmented segmented--fill segmented--grid" role="radiogroup" aria-labelledby="modal-format-label">
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="Индивидуально" checked><span class="segmented__label">Индивидуально</span></label>
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="В группе"><span class="segmented__label">В группе</span></label>
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="Онлайн-курс"><span class="segmented__label">Онлайн-курс</span></label>
+          <label class="segmented__option"><input class="segmented__input" type="radio" name="format" value="Консультация"><span class="segmented__label">Консультация</span></label>
+        </div>
       </div>
       <div class="form__actions">
         <button class="button button--wide" type="submit">Отправить заявку</button>
@@ -271,13 +272,15 @@
   </div>
 </dialog>
 
-<script src="../js/shared.js?v=ef3a3cdd"></script>
-<script src="../js/sheets.js?v=b64c9f81"></script>
-<script src="../js/swipe.js?v=8f6b7f82"></script>
-<script src="../js/form-check.js?v=85ef2ca1"></script>
-<script src="../js/phone-mask.js?v=02b01f50"></script>
-<script src="../js/lead-form.js?v=e3812d56"></script>
-<script src="../js/landing.js?v=4bc0fc63"></script>
-<script src="../js/proto-nav.js?v=b0ef8d47"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/sheets.js"></script>
+<script src="../js/swipe.js"></script>
+<script src="../js/form-check.js"></script>
+<script src="../js/phone-mask.js"></script>
+<script src="../js/lead-form.js"></script>
+<script src="../js/landing.js"></script>
+<script src="../js/calc.js"></script>
+<script src="../js/home.js"></script>
+<script src="../js/proto-nav.js"></script>
 </body>
 </html>

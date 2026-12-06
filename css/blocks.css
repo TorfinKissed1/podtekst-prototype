@@ -1,61 +1,77 @@
-/* ============ Блоки главной ============
-   Каждая секция помещается в один экран 1440×900: карточки короткие, без лишних абзацев. */
+/* ============ Блоки страниц сайта ============
+   Общие для нескольких страниц: форматы, подписки, калькулятор, отзывы, заявка. Блоки главной в home.css. */
 
-/* ---------- formats: карточки форматов ---------- */
+/* ---------- formats: форматы занятий строками ----------
+   Раскладка строки зависит от ширины самого списка, а не экрана: на главной он стоит в колонке рядом
+   с фото, на странице цен во всю ширину. */
 .formats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-l);
-}
-
-.format-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-m);
-  padding: var(--space-xl);
+  container-type: inline-size;
+}
+
+.format-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "icon body price button";
+  align-items: center;
+  gap: var(--space-m) var(--space-l);
+  padding: 28px var(--space-xl);
   background: var(--color-bg-card);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-l);
 }
 
-.format-card__head {
+.format-card__icon {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-l);
+  grid-area: icon;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--color-sky-soft);
+  border-radius: 50%;
 }
 
-.format-card__icon {
-  width: 40px;
-  height: 40px;
-  stroke-width: 1.2;
+.format-card__body {
+  display: flex;
+  grid-area: body;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
 .format-card__title {
   font-family: var(--font-serif);
   font-size: var(--fs-h3);
   font-weight: 500;
+  line-height: 1.2;
 }
 
 .format-card__text {
+  font-size: var(--fs-s);
   color: var(--color-text-muted);
 }
 
 .format-card__price {
-  margin-top: auto;
-  padding-top: var(--space-m);
+  grid-area: price;
+  min-width: 150px;
   font-size: var(--fs-h3);
   font-weight: 500;
-  border-top: 1px solid var(--color-line);
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .format-card__unit {
+  display: block;
   font-size: var(--fs-s);
   font-weight: 400;
   color: var(--color-text-muted);
 }
 
 .format-card__button {
-  width: 100%;
+  grid-area: button;
+  min-width: 170px;
 }
 
 .format-card--accent {
@@ -64,13 +80,56 @@
   border-color: var(--color-brand);
 }
 
+.format-card--accent .format-card__icon {
+  background: var(--color-brand-hover);
+}
+
 .format-card--accent .format-card__text,
 .format-card--accent .format-card__unit {
   color: var(--color-sky);
 }
 
-.format-card--accent .format-card__price {
-  border-color: rgba(248, 244, 239, 0.2);
+@container (max-width: 860px) {
+  .format-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon body price"
+      "icon body button";
+    padding: 20px 28px;
+  }
+
+  .format-card__price {
+    align-self: end;
+  }
+
+  .format-card__button {
+    align-self: start;
+    min-height: 44px;
+  }
+}
+
+@container (max-width: 560px) {
+  .format-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "body body"
+      "price button";
+    padding: var(--space-m) 20px;
+  }
+
+  .format-card__icon {
+    display: none;
+  }
+
+  .format-card__price {
+    align-self: center;
+    min-width: 0;
+  }
+
+  .format-card__button {
+    align-self: center;
+    min-width: 140px;
+  }
 }
 
 /* ---------- plans: подписки ---------- */
@@ -133,162 +192,6 @@
 .plan-card--slim {
   background: transparent;
   border: 1px solid var(--color-line);
-}
-
-/* ---------- exams: ОГЭ и ЕГЭ ---------- */
-.exams {
-  display: flex;
-  gap: var(--space-l);
-}
-
-.exam-card {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: var(--space-l);
-  padding: var(--space-xl);
-  background: var(--color-sky-soft);
-  border-radius: var(--radius-l);
-}
-
-.exam-card__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-m);
-  padding-bottom: var(--space-l);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.exam-card__title {
-  font-family: var(--font-serif);
-  font-size: 88px;
-  font-weight: 500;
-  line-height: 0.9;
-}
-
-.exam-card__grade {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.exam-card__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  font-size: var(--fs-l);
-}
-
-.exam-card__item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-}
-
-.exam-card__item::before {
-  content: "";
-  flex: none;
-  width: 24px;
-  height: 1px;
-  background: currentColor;
-}
-
-.exam-card__button {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.exam-card--dark {
-  color: var(--color-text-on-dark);
-  background: var(--color-brand);
-}
-
-.exam-card--dark .exam-card__head {
-  border-color: rgba(248, 244, 239, 0.2);
-}
-
-/* ---------- about: о репетиторе ---------- */
-.about {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xl);
-}
-
-.about__photo {
-  flex: 1 1 50%;
-  min-width: 0;
-}
-
-.about__image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-l);
-}
-
-.about__body {
-  display: flex;
-  flex: 1 1 50%;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-l);
-  min-width: 0;
-}
-
-.about__lead {
-  font-size: var(--fs-l);
-}
-
-.about__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
-}
-
-.about__item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-}
-
-/* ---------- results: результаты учеников ---------- */
-.results {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-l);
-}
-
-.result-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-xl);
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-l);
-}
-
-.result-card__score {
-  font-family: var(--font-serif);
-  font-size: 72px;
-  line-height: 1;
-}
-
-.result-card__exam {
-  font-size: var(--fs-l);
-}
-
-.result-card__from {
-  margin-top: var(--space-m);
-  padding-top: var(--space-m);
-  border-top: 1px solid var(--color-line);
-  font-size: var(--fs-s);
-}
-
-.result-card__name {
-  font-size: var(--fs-s);
-  color: var(--color-text-muted);
 }
 
 /* ---------- calc: калькулятор баллов ---------- */
@@ -456,34 +359,162 @@
   }
 }
 
-/* ---------- reviews: скриншоты отзывов ---------- */
+/* ---------- reviews: отзывы ----------
+   Карточка: баллы до и после, цитата, автор. Переписка целиком открывается в окне по кнопке. */
 .reviews {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-l);
 }
 
-/* Место под скриншот переписки: пузыри сообщений вместо текста, пока нет настоящих отзывов. */
-.review-shot {
+.reviews-filter {
+  margin-bottom: var(--space-xl);
+}
+
+.review {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
-  aspect-ratio: 3 / 4;
-  padding: var(--space-l) var(--space-m);
-  background: var(--color-sky-soft);
+  gap: var(--space-l);
+  padding: var(--space-xl);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-l);
 }
 
-.review-shot__bubble {
-  width: var(--w, 60%);
-  height: var(--h, 34px);
-  background: var(--color-bg-card);
+.review__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.review__exam {
+  display: inline-flex;
+  order: 1;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.review__score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.review__from,
+.review__arrow {
+  color: var(--color-text-muted);
+}
+
+.review__arrow {
+  width: 28px;
+  height: 28px;
+}
+
+.review__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin-top: auto;
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--color-line);
+}
+
+.review__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-l);
+  background: var(--color-sky-soft);
+  border-radius: 50%;
+}
+
+.review__author {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+  line-height: 1.3;
+}
+
+.review__name {
+  font-weight: 500;
+}
+
+.review__role {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+/* ---------- chat: переписка в окне отзыва ---------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l) var(--space-m);
+  background: var(--color-sky-soft);
   border-radius: var(--radius-m);
 }
 
-.review-shot__bubble--out {
+.chat__day {
+  align-self: center;
+  margin-bottom: var(--space-xs);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.chat__msg {
+  align-self: flex-start;
+  max-width: 84%;
+  padding: 10px 14px;
+  font-size: var(--fs-s);
+  line-height: 1.4;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-l) var(--radius-l) var(--radius-l) var(--space-xs);
+}
+
+.chat__msg--out {
   align-self: flex-end;
-  background: var(--color-sky);
+  color: var(--color-text-on-dark);
+  background: var(--color-brand);
+  border-radius: var(--radius-l) var(--radius-l) var(--space-xs) var(--radius-l);
+}
+
+/* Переписка короткая: на телефоне окно не на весь экран, а листом снизу. */
+@media (max-width: 768px) {
+  .sheet.review-modal {
+    height: auto;
+    max-height: 85dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+}
+
+.review-modal__title {
+  font-variant-numeric: lining-nums;
+}
+
+.chat__time {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  text-align: right;
+  opacity: 0.6;
 }
 
 /* ---------- lead: заявка ---------- */
@@ -509,21 +540,21 @@
   border-radius: var(--radius-l);
 }
 
+@media (max-width: 1240px) {
+  .review {
+    padding: var(--space-l);
+  }
+}
+
 @media (max-width: 1024px) {
-  .formats,
   .plans {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 
   .reviews {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about,
   .calc,
   .lead {
     flex-direction: column;
@@ -531,16 +562,32 @@
     gap: var(--space-xl);
   }
 
-  .exam-card__title {
-    font-size: 64px;
+  /* На главной отзывов три: в две колонки осталась бы дыра, поэтому там они идут лентой. */
+  .review-strip .reviews {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .review-strip .reviews::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-strip .review {
+    flex: 0 0 min(86%, 400px);
+    scroll-snap-align: start;
   }
 }
 
-/* На телефоне карточки форматов, подписок и экзаменов листаются лентой: столбиком секция заняла бы три экрана. */
+/* На телефоне карточки подписок листаются лентой: столбиком секция заняла бы три экрана. */
 @media (max-width: 768px) {
-  .formats,
-  .plans,
-  .exams {
+  .plans {
     display: flex;
     gap: var(--space-m);
     margin-inline: calc(var(--gutter) * -1);
@@ -553,40 +600,44 @@
     overscroll-behavior-x: contain;
   }
 
-  .format-card,
-  .plan-card,
-  .exam-card {
+  .plan-card {
     flex: 0 0 86%;
     scroll-snap-align: start;
   }
 
-  .format-card,
   .plan-card,
-  .exam-card,
   .calc__panel,
   .lead__form {
     padding: var(--space-l);
   }
 
+  .formats {
+    gap: var(--space-s);
+  }
+
   .reviews {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-m);
   }
 
-  .review-shot {
-    padding: var(--space-m) var(--space-s);
-  }
-
-  .results {
+  .review-strip .reviews {
     gap: var(--space-m);
   }
 
-  .result-card {
-    padding: var(--space-l) var(--space-m);
+  .reviews-filter {
+    margin-bottom: var(--space-l);
   }
 
-  .result-card__score {
-    font-size: 52px;
+  .review {
+    gap: var(--space-m);
+  }
+
+  .review__score {
+    font-size: 36px;
+  }
+
+  .review__foot {
+    padding-top: var(--space-m);
   }
 
   .section__more {
@@ -599,11 +650,6 @@
 
   .calc__result-value {
     font-size: 56px;
-  }
-
-  .exam-card__button,
-  .about__button {
-    align-self: stretch;
   }
 }
 

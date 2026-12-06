@@ -1,23 +1,64 @@
-  <section class="section section--dark" id="calc">
-    <div class="container calc" data-calc>
-      <div class="calc__intro">
+  <section class="section" id="calc">
+    <div class="container score-calc" data-calc>
+      <div class="section__head score-calc__head">
         <h2 class="section__title">{{calc_title}}</h2>
-        <div class="segmented calc__exam" role="radiogroup" aria-label="Экзамен">
+        <div class="segmented segmented--fill score-calc__exam" role="radiogroup" aria-label="Экзамен">
           <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-exam" value="ege"{{ege_checked}}><span class="segmented__label">ЕГЭ</span></label>
           <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-exam" value="oge"{{oge_checked}}><span class="segmented__label">ОГЭ</span></label>
         </div>
       </div>
-      <div class="calc__panel">
-        <label class="calc__label" for="calc-primary">Первичный балл <span class="calc__max" data-calc-max>из 50</span></label>
-        <div class="calc__input-row">
-          <input class="calc__range" id="calc-range" type="range" min="0" max="50" value="30" aria-label="Первичный балл" data-calc-range>
-          <input class="calc__number" id="calc-primary" type="number" min="0" max="50" value="30" inputmode="numeric" data-calc-number>
+
+      <div class="score-calc__body">
+        <div class="score-calc__inputs">
+          <div class="segmented segmented--fill score-calc__mode" role="radiogroup" aria-label="Как считать">
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-mode" value="tasks" checked><span class="segmented__label">По заданиям</span></label>
+            <label class="segmented__option"><input class="segmented__input" type="radio" name="calc-mode" value="sum"><span class="segmented__label">Суммой</span></label>
+          </div>
+
+          <div class="score-calc__groups" data-calc-groups></div>
+
+          <div class="score-calc__sum" data-calc-sum hidden>
+            <div class="score-calc__sum-row">
+              <label class="score-calc__sum-label" for="calc-primary">Первичный балл <span class="score-calc__sum-max" data-calc-max>из 50</span></label>
+              <div class="stepper">
+                <button class="stepper__button" type="button" data-calc-step="-1" aria-label="Меньше на балл"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input class="stepper__input" id="calc-primary" type="number" min="0" max="50" value="50" inputmode="numeric" data-calc-number>
+                <button class="stepper__button" type="button" data-calc-step="1" aria-label="Больше на балл"><svg class="icon icon--s" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+            <input class="score-calc__range" type="range" min="0" max="50" value="50" aria-label="Первичный балл" data-calc-range>
+            <div class="score-calc__sum-row" data-calc-literacy-row hidden>
+              <label class="score-calc__sum-label" for="calc-literacy">Из них за грамотность <span class="score-calc__sum-max">ГК1-ГК4, из 12</span></label>
+              <div class="stepper">
+                <button class="stepper__button" type="button" data-calc-step="-1" data-calc-target="literacy" aria-label="Меньше на балл"><svg class="icon icon--s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input class="stepper__input" id="calc-literacy" type="number" min="0" max="12" value="12" inputmode="numeric" data-calc-literacy>
+                <button class="stepper__button" type="button" data-calc-step="1" data-calc-target="literacy" aria-label="Больше на балл"><svg class="icon icon--s" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-calc__dock" data-calc-dock aria-hidden="true">
+            <div class="score-calc__dock-bar">
+              <span class="score-calc__dock-value" data-calc-dock-value>100</span>
+              <span class="score-calc__dock-label" data-calc-dock-label>из 100 · первичный 50</span>
+              <a class="score-calc__dock-link" href="#calc-result" tabindex="-1">Итог<svg class="icon icon--s" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+          </div>
         </div>
-        <div class="calc__result">
-          <p class="calc__result-label" data-calc-result-label>Тестовый балл</p>
-          <p class="calc__result-value"><span data-calc-value>58</span> <span class="calc__result-unit" data-calc-unit>из 100</span></p>
+
+        <div class="score-calc__result" id="calc-result" data-calc-result>
+          <p class="score-calc__result-label" data-calc-result-label>Тестовый балл</p>
+          <p class="score-calc__value" aria-live="polite"><span data-calc-value>100</span> <span class="score-calc__unit" data-calc-unit>из 100</span></p>
+          <p class="score-calc__primary" data-calc-primary>Первичный балл: 50 из 50</p>
+          <div class="score-calc__bar" aria-hidden="true">
+            <span class="score-calc__bar-fill" data-calc-fill></span>
+            <span class="score-calc__ticks" data-calc-ticks></span>
+          </div>
+          <ul class="score-calc__thresholds" data-calc-thresholds></ul>
+          <p class="score-calc__next" data-calc-next></p>
+          <ul class="score-calc__parts" data-calc-parts></ul>
+          <a class="button button--light button--wide score-calc__lead" href="#lead-modal" data-sheet-open="lead-modal" data-calc-lead>Разобрать ошибки на пробном</a>
         </div>
-        <ul class="calc__marks" data-calc-marks></ul>
       </div>
     </div>
   </section>

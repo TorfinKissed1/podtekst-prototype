@@ -8,7 +8,6 @@ html/*.html перезаписываются. Кабинет и панель у�
 заявке и калькуляторе), calc-title; в тексте места {{header}}, {{orbit}}, {{formats}}, {{steps}},
 {{calc}}, {{lead}}, {{reviews:N}}, {{ege_scale}}.
 """
-import random
 import re
 from pathlib import Path
 
@@ -16,7 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tools" / "pages"
 SITE_PAGES = ["index.html", "oge.html", "ege.html", "ceny.html", "kalkulyator.html", "otzyvy.html", "politika.html"]
 
-# Совпадает со шкалой в js/landing.js: индекс массива это первичный балл.
+# Совпадает со шкалой в js/calc.js: индекс массива это первичный балл. Опорные точки по решениям комиссии
+# Рособрнадзора: 10 = 24, 15 = 36, 40 = 73, 50 = 100.
 EGE_SCALE = [
     0, 3, 5, 8, 10, 12, 15, 17, 20, 22, 24, 27, 29, 32, 34, 36, 37, 39, 40, 42, 43, 45, 46, 48, 49, 51,
     52, 54, 55, 57, 58, 60, 61, 63, 64, 66, 67, 69, 70, 72, 73, 75, 78, 81, 83, 86, 89, 91, 94, 97, 100,
@@ -37,23 +37,22 @@ def part(name):
 
 
 def reviews(count):
-    # Места под скриншоты переписки: пузыри разной длины, одинаковые при каждой сборке.
-    rng = random.Random(7)
-    items = []
-    for _ in range(count):
-        bubbles = []
-        for _ in range(rng.randint(3, 5)):
-            side = "out" if rng.random() < 0.3 else "in"
-            width = rng.randint(34, 88)
-            height = rng.choice(["", "", f"; --h: {rng.randint(56, 96)}px"])
-            bubbles.append(f'          <span class="review-shot__bubble review-shot__bubble--{side}" style="--w: {width}%{height}"></span>')
-        items.append('        <li class="review-shot">\n' + "\n".join(bubbles) + "\n        </li>")
-    return '      <ul class="reviews">\n' + "\n".join(items) + "\n      </ul>"
+    # Все отзывы лежат в _reviews.html, страница берёт первые count; окно переписки там же, после списка.
+    kept = 0
+
+    def keep(match):
+        nonlocal kept
+        kept += 1
+        return match[0] if kept <= count else ""
+    html = re.sub(r' *<li class="review".*?</li>\n', keep, part("reviews"), flags=re.S)
+    if kept < count:
+        raise SystemExit(f"в _reviews.html {kept} отзывов, а нужно {count}")
+    return html
 
 
 def ege_scale():
     cells = "\n".join(
-        f'            <li class="scale__cell"><span class="scale__primary">{primary}</span>'
+        f'            <li class="scale__cell" data-scale-primary="{primary}"><span class="scale__primary">{primary}</span>'
         f'<span class="scale__score">{score}</span></li>'
         for primary, score in enumerate(EGE_SCALE)
     )

@@ -11,6 +11,7 @@ const PROTO_PAGES = [
   ['politika.html', 'Политика данных'],
   ['login.html', 'Вход'],
   ['code.html', 'Код из письма'],
+  ['register.html', 'Регистрация'],
   ['password-reset.html', 'Сброс пароля'],
   ['password-new.html', 'Новый пароль'],
   ['password-new.html?expired', 'Новый пароль: ссылка устарела'],

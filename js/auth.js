@@ -1,4 +1,4 @@
-// Вход в кабинет на тестовых данных: пароль, код из письма, сброс пароля. Каждый раздел ищет свою
+// Вход в кабинет на тестовых данных: пароль, код из письма, регистрация, сброс пароля. Каждый раздел ищет свою
 // разметку и без неё ничего не делает. Отправка здесь только показывает результат: на сайте пароль,
 // код и ссылку сброса проверяет сервер, и все пороги ниже он считает сам, по почте и по IP.
 
@@ -327,6 +327,45 @@ if (codeForm) {
   }
   // Первое письмо ушло с экрана входа.
   attachCodeCheck(codeForm, codeForm.closest('.auth__card'), null).send();
+}
+
+/* ============ Регистрация: данные, потом код на почту ============ */
+// Аккаунт сервер создаёт только после верного кода. На занятую почту ответ тот же «Код отправлен»,
+// а письмо вместо кода говорит, что аккаунт уже есть: по экрану не узнать, зарегистрирован ли адрес.
+const registerForm = document.querySelector('[data-register-form]');
+if (registerForm) {
+  const details = document.querySelector('[data-register-details]');
+  const codeStep = document.querySelector('[data-register-code]');
+  const registerCode = attachCodeCheck(codeStep.querySelector('[data-register-code-form]'), codeStep, null);
+
+  const showStep = (from, to, focusTarget) => {
+    fadeOut([from]).then(() => {
+      from.hidden = true;
+      to.hidden = false;
+      fadeIn(to);
+      focusTarget.focus();
+    });
+  };
+
+  document.addEventListener('submit', (event) => {
+    if (event.target !== registerForm || event.defaultPrevented) {
+      return;
+    }
+    event.preventDefault();
+    if (passwordTooShort(registerForm.elements.password)) {
+      return;
+    }
+    const email = registerForm.elements.email.value.trim();
+    sessionStorage.setItem(CABINET_EMAIL_KEY, email);
+    codeStep.querySelector('[data-register-email]').textContent = email;
+    // При исчерпанном лимите писем шаг кода всё равно открывается: там написано, когда пробовать снова.
+    registerCode.send();
+    showStep(details, codeStep, codeStep.querySelector('.code-cells__cell'));
+  });
+
+  codeStep.querySelector('[data-register-back]').addEventListener('click', () => {
+    showStep(codeStep, details, registerForm.elements.email);
+  });
 }
 
 /* ============ Сброс пароля: запрос ссылки ============ */
